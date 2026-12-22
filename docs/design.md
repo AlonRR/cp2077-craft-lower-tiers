@@ -31,8 +31,10 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   unmodded script bundle, with and without Mod Settings.
 - 22 Dec 2026: the crafting scripts of game 2.51 were decompiled and compared with 2.5's. No line differs in
   `craftingSystem.script`, `rpgManager.script` or the crafting screen's files.
-
 - `scripts/plan.py`: the counts a play test should end with, from the shipped planner.
+- 22 Dec 2026, load test of 0.1.0 on game 2.51 with the full mod list, reported by the port session (its craft-010): all 5
+  scripts compiled, with 0 errors and the same 4 warnings as without this mod. 20 of 20 menu steps worked, the crafting
+  screen opened twice, and there was no crash report. Nothing was crafted and no covered row was looked at.
 
 ## Traps
 
