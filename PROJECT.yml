@@ -1,0 +1,9 @@
+# The projects this repo holds. Schema: SCHEMA.md in project-ledger
+schema: 1
+projects:
+  - name:     Cyberpunk 2077 craft from lower tiers
+    kind:     build
+    state:    active
+    next:     "write the redscript mod and its offline tests, then ask the port session for a load test"
+    trackers: [docs/brief.md]
+    review:   2026-12-22

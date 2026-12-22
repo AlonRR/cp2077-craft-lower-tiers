@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out/
+work/
+*.dat
+.venv/
+local.md
