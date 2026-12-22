@@ -30,6 +30,8 @@ cd ~/clt/run; bad=0
 check() {
   name=`$1; shift
   $CliPath compile "`$@" -b final.redscripts -o `$name.redscripts > `$name.log 2>&1
+  # lint's own exit code is not trusted either: its log joins the compile log
+  $CliPath lint "`$@" -b final.redscripts >> `$name.log 2>&1
   n=`$(grep -cE '^ *(ERROR|WARN)|error\[|warning\[' `$name.log)
   [ -s `$name.redscripts ] || n=`$((n+1))
   echo "== `$name: `$n problem(s), `$(ls mod/*.reds | wc -l) mod files"; cat `$name.log

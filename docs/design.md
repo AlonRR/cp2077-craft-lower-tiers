@@ -32,6 +32,15 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 - 22 Dec 2026: the crafting scripts of game 2.51 were decompiled and compared with 2.5's. No line differs in
   `craftingSystem.script`, `rpgManager.script` or the crafting screen's files.
 
+- `scripts/plan.py`: the counts a play test should end with, from the shipped planner.
+
+## Traps
+
+- redscript 0.5.32 refuses a call's result passed straight to a `script_ref` parameter or to `ArraySize` ("this use of a
+  temporary value is not allowed"). Put it in a variable first. A later compile stage can hide further errors until these go.
+- It also exits 0 on some errors, so the compile script counts the log's error lines and checks that an output was written.
+- A script piped from PowerShell to `ssh ... 'bash -s'` ends in CRLF, which breaks its last line. End it with a comment.
+
 ## Not known until it runs in the game
 
 - Where the yellow line lands in the row: the row's layout file was not read.
