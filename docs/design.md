@@ -1,0 +1,39 @@
+# Design
+
+Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen; every one calls `wrappedMethod`.
+
+| File (`mod/r6/scripts/CraftLowerTiers/`) | Holds |
+|---|---|
+| `Planner.reds` | The maths: what to make, the stock changes, the largest batch, the row text. No game access. |
+| `Recipe.reds` | One recipe against the inventory: reads the stock, asks the planner, swaps the components. |
+| `Crafting.reds` | `HasIngredients`, `GetMaxCraftingAmount`, `CraftItem`, `UpgradeItem`. |
+| `Rows.reds` | The ingredient rows: `SetupData` and both panels' `SetupIngredients`. |
+| `Settings.reds` | The rate, 1 to 50, default 10. Mod Settings is optional: without it the rate is 10. |
+
+## Decisions
+
+- **Planned over the whole recipe, from the top tier down.** What a tier is missing is added, times the rate, to what the
+  tier below must supply. A lower tier that the recipe needs itself is therefore never given away, and nothing is made
+  beyond what is missing.
+- **All or nothing.** If any ingredient cannot be covered, the rows stay as the game draws them and nothing is converted.
+- **Convert first, then let the game spend.** The mod swaps the components just before the game's own code removes the
+  cost, so perks, experience and other mods' changes to the cost keep working.
+- **A refund keeps the made components.** Two perks can refund the cost by chance, inside the game's code. The lower
+  components are then still spent, and the player keeps the higher ones made from them: the same value at the set rate.
+- **Ammo needs `GetMaxCraftingAmount`.** The game returns 0 there when any ingredient is short, which blocks the craft. It
+  also returns 0 when the stock is exactly the cost; with the mod that case gives 1, so such a craft works.
+
+## Checks
+
+- `uv run pytest`: `tests/reds_subset.py` turns `Planner.reds` itself into Python and runs it, with Int32 overflow raising. It
+  refuses any line outside a small subset. The planner is compared with an exhaustive search over single conversions.
+- `scripts/sandbox_compile.ps1`: compiles in a sandbox VM with redscript 0.5.32, the version in use, against the game's
+  unmodded script bundle, with and without Mod Settings.
+- 22 Dec 2026: the crafting scripts of game 2.51 were decompiled and compared with 2.5's. No line differs in
+  `craftingSystem.script`, `rpgManager.script` or the crafting screen's files.
+
+## Not known until it runs in the game
+
+- Where the yellow line lands in the row: the row's layout file was not read.
+- Whether giving the made components shows a loot message in the menu.
+- How it behaves next to Auto Component Upgrade, which converts at its own stock limits.

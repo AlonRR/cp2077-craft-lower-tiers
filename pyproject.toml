@@ -1,0 +1,13 @@
+[project]
+name = "cp2077-craft-lower-tiers"
+version = "0.1.0"
+description = "Craft from Lower Tiers, a Cyberpunk 2077 mod: offline tests and build script"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "scripts"]
