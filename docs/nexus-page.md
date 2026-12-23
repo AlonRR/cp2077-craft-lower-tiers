@@ -72,8 +72,10 @@ MIT licence. The code is on GitHub: [url=https://github.com/AlonRR/cp2077-craft-
 From 0.3.0 in the game, cropped to the crafting screen: the tiles up close (the main image); a covered craft; a covered upgrade.
 The setting has no picture yet.
 
-## Before publishing
+## Published
 
+- **0.3.0 has been live since 23 Dec 2026, 21:30** (A9), after a clean virus scan and with the GitHub repository public (A8).
+  Mod Rewards is not opted in.
 - **Draft made 23 Dec 2026 (A3):** Nexus mod 42002, unpublished: https://www.nexusmods.com/cyberpunk2077/mods/42002. Saved:
   the text above, version 0.3.0, three pictures (three older ones, at the old rate, are hidden from the gallery), tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
   and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. The 0.3.0 zip
@@ -82,5 +84,4 @@ The setting has no picture yet.
 - MIT asks for its notice to travel with copies: the zip carries it as `LICENSE.txt` in the mod's folder (23 Dec 2026).
 - The user's own try is done (T5, 23 Dec 2026, on 0.3.0). The look workshop is done (D6 (b), 23 Dec 2026).
 - The refund line above comes from reading the game's code; no refund has been seen in a test yet.
-- Set the version here and in `pyproject.toml`, build from the tagged commit, and make the GitHub repository public first, so the
-  Source link works. GitHub description: "Cyberpunk 2077 2.51 mod: craft and upgrade using lower-tier components when a tier runs short".
+- For the next release: set the version here and in `pyproject.toml`, and build from the tagged commit. GitHub description: "Cyberpunk 2077 2.51 mod: craft and upgrade using lower-tier components when a tier runs short".
