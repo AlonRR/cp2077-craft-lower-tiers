@@ -58,7 +58,15 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   sentence does not fit inside. On CRAFTING the space above is free and the button is about 20 px below; on UPGRADES the
   space below is free and the tabs are above.
 
+## The look (open: D6, asked 23 Dec 2026)
+
+The user wants it to look like part of the game. The screen spawns `m_maxIngredientCount` ingredient tiles and hides the ones a
+recipe does not use, so a mod can fill the spare ones with `SetupData`; the game hides them again before each recipe. 0.2.0, on
+the branch `look-tiles`, tries this: option (a) on the board, one tile per lower tier, reading "in stock / needed". Options (b)
+the same with arrows and (c) one tile with the details on hover are drawings only.
+
 ## Not known until it runs in the game
 
+- Where the game places the spare tiles on each tab, and whether they reach the weapon card on UPGRADES (0.2.0).
 - Whether a note through three or more tiers reads well; two tiers take three lines.
 - Whether giving the made components shows a loot message: none was visible about 1 s after a craft, in one picture.
