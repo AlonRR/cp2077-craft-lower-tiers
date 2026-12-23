@@ -39,7 +39,11 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   and a weapon upgrade, each one part short, went through with exactly the counts of `scripts/plan.py`; a recipe that cannot
   be covered stayed red and blocked; Auto Component Upgrade changed nothing while the menu was open; the setting is listed.
   One fault: the note was drawn over the count and past the tile's edge. 0.1.1 moves it above the tile.
-  Not tested: refunds, holding the real button, several tiers in one craft, several ingredients, the look of UPGRADES.
+- 23 Dec 2026, 0.1.1, same source (its craft-011 and craft-011-acu): the same crafts pass again, and the note and the count
+  are readable on both tabs. None of the 77 component recipes it looked at has more than one component tile.
+  On UPGRADES the tile's top is about 100 px below the tab line and a line of the note is 24 px, so a chained note of four
+  lines or more would reach the tabs (worked out from the picture, not seen). 0.1.2 puts it below the tile on that tab.
+- Not tested: refunds, holding the real button, several tiers in one craft, several ingredients.
 
 ## Traps
 
@@ -48,10 +52,10 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 - It also exits 0 on some errors, so the compile script counts the log's error lines and checks that an output was written.
 - A script piped from PowerShell to `ssh ... 'bash -s'` ends in CRLF, which breaks its last line. End it with a comment.
 - An ingredient "row" is a square tile, 216 layout units wide (144 px at 2560x1440), with the count at its bottom. A whole
-  sentence does not fit inside. The space above it is free; the craft button is about 20 px below.
+  sentence does not fit inside. On CRAFTING the space above is free and the button is about 20 px below; on UPGRADES the
+  space below is free and the tabs are above.
 
 ## Not known until it runs in the game
 
-- Whether 0.1.1's note above the tile looks right, with one tile and with several side by side.
-- Whether giving the made components shows a loot message in the menu.
-- How it behaves next to Auto Component Upgrade, which converts at its own stock limits.
+- Whether a chained note of four lines or more reads well (above the tile on CRAFTING, below it on UPGRADES).
+- Whether giving the made components shows a loot message: none was visible about 1 s after a craft, in one picture.
