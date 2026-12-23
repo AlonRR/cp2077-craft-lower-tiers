@@ -35,6 +35,11 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 - 22 Dec 2026, load test of 0.1.0 on game 2.51 with the full mod list, reported by the port session (its craft-010): all 5
   scripts compiled, with 0 errors and the same 4 warnings as without this mod. 20 of 20 menu steps worked, the crafting
   screen opened twice, and there was no crash report. Nothing was crafted and no covered row was looked at.
+- 23 Dec 2026, first crafts with 0.1.0, reported by the port session (its craft-noacu-c and craft-acu-c): a quickhack craft
+  and a weapon upgrade, each one part short, went through with exactly the counts of `scripts/plan.py`; a recipe that cannot
+  be covered stayed red and blocked; Auto Component Upgrade changed nothing while the menu was open; the setting is listed.
+  One fault: the note was drawn over the count and past the tile's edge. 0.1.1 moves it above the tile.
+  Not tested: refunds, holding the real button, several tiers in one craft, several ingredients, the look of UPGRADES.
 
 ## Traps
 
@@ -42,9 +47,11 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   temporary value is not allowed"). Put it in a variable first. A later compile stage can hide further errors until these go.
 - It also exits 0 on some errors, so the compile script counts the log's error lines and checks that an output was written.
 - A script piped from PowerShell to `ssh ... 'bash -s'` ends in CRLF, which breaks its last line. End it with a comment.
+- An ingredient "row" is a square tile, 216 layout units wide (144 px at 2560x1440), with the count at its bottom. A whole
+  sentence does not fit inside. The space above it is free; the craft button is about 20 px below.
 
 ## Not known until it runs in the game
 
-- Where the yellow line lands in the row: the row's layout file was not read.
+- Whether 0.1.1's note above the tile looks right, with one tile and with several side by side.
 - Whether giving the made components shows a loot message in the menu.
 - How it behaves next to Auto Component Upgrade, which converts at its own stock limits.

@@ -96,7 +96,7 @@ public abstract class CLTPlanner {
       return note;
     }
     if NotEquals(note, "") {
-      note += "; ";
+      note += "\n";
     }
     note += IntToString(made[row]) + " made from " + IntToString(made[row] * rate) + " Tier " + IntToString(firstTier + i);
     while i > 0 && need[i] == 0 && made[i] > 0 {

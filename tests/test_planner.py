@@ -147,7 +147,7 @@ def test_huge_numbers_do_not_overflow(planner):
 @pytest.mark.parametrize("stock,first,row,text", [
     (([0, 0, 40, 2, 0], [0, 0, 0, 5, 0]), 1, 3, "3 made from 30 Tier 3"),
     (([0, 90, 40, 2, 0], [0, 0, 12, 5, 0]), 1, 3, "3 made from 30 Tier 3"),
-    (([0, 90, 40, 2, 0], [0, 0, 12, 5, 0]), 1, 2, "30 more go to Tier 4; 2 made from 20 Tier 2"),
+    (([0, 90, 40, 2, 0], [0, 0, 12, 5, 0]), 1, 2, "30 more go to Tier 4\n2 made from 20 Tier 2"),
     # Tier 3 has no row of its own here, so the row that uses it says where it came from.
     (([0, 90, 28, 2, 0], [0, 0, 0, 5, 0]), 1, 3, "3 made from 30 Tier 3 (2 of them from 20 Tier 2)"),
     (([0, 0, 40, 5, 0], [0, 0, 0, 5, 0]), 1, 3, ""),

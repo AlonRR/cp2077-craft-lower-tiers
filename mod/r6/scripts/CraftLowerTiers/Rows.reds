@@ -1,6 +1,7 @@
 module CraftLowerTiers
 
-// The ingredient rows. The game draws them first; a row the plan touches then loses its red state and gets a yellow line.
+// The ingredient rows, drawn as small square tiles. The game draws them first; a tile the plan touches then loses its red
+// state and gets a yellow note above it.
 
 @addField(IngredientListItemLogicController)
 private let m_cltNote: ref<inkText>;
@@ -18,8 +19,12 @@ public func CLTShowNote(note: String) -> Void {
     this.m_cltNote.SetFontSize(28);
     this.m_cltNote.SetFitToContent(true);
     this.m_cltNote.SetInteractive(false);
-    this.m_cltNote.SetAnchor(inkEAnchor.BottomLeft);
-    this.m_cltNote.SetAnchorPoint(new Vector2(0.0, 1.0));
+    // Above the tile, no wider than it (216 units), so it covers neither the count nor the next tile.
+    this.m_cltNote.SetWrapping(true, 210.0, textWrappingPolicy.Default);
+    this.m_cltNote.SetHorizontalAlignment(textHorizontalAlignment.Center);
+    this.m_cltNote.SetAnchor(inkEAnchor.TopCenter);
+    this.m_cltNote.SetAnchorPoint(new Vector2(0.5, 1.0));
+    this.m_cltNote.SetTranslation(new Vector2(0.0, -10.0));
     this.m_cltNote.SetStyle(r"base\\gameplay\\gui\\common\\main_colors.inkstyle");
     this.m_cltNote.BindProperty(n"tintColor", n"MainColors.Yellow");
     this.m_cltNote.Reparent(this.GetRootCompoundWidget());

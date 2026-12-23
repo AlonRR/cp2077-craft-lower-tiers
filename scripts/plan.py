@@ -46,7 +46,7 @@ def main(argv=None):
     print(f"after a refunded craft:  {show(refunded)}")
     for row in (i for i, n in enumerate(need) if n):
         note = planner.RowNote(made, need, a.rate, FIRST_TIER[a.kind], row)
-        print(f"Tier {FIRST_TIER[a.kind] + row} row: {note or 'as the game draws it'}")
+        print(f"Tier {FIRST_TIER[a.kind] + row} row: {note.replace(chr(10), '; ') or 'as the game draws it'}")
 
 
 if __name__ == "__main__":
