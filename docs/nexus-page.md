@@ -77,7 +77,7 @@ From the final look, full size, checked before upload: a covered craft; a covere
   and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. Still empty, and needed before
   Nexus allows publishing: at least one image and the file.
 - MIT asks for its notice to travel with copies: put `LICENSE` in the zip before the release.
-- The chained note seen in the game (0.1.2), the user's own try, and the look workshop.
+- The user's own try, and the look workshop. (The chained note passed in the game, 0.1.2, 23 Dec 2026.)
 - The refund line above comes from reading the game's code; no refund has been seen in a test yet.
 - Set the version here and in `pyproject.toml`, build from the tagged commit, and make the GitHub repository public first, so the
   Source link works. GitHub description: "Cyberpunk 2077 2.51 mod: craft and upgrade using lower-tier components when a tier runs short".

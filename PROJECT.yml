@@ -4,6 +4,6 @@ projects:
   - name:     Cyberpunk 2077 craft from lower tiers
     kind:     build
     state:    active
-    next:     "check 0.1.2 in the game, workshop the look, then the user decides on publishing (docs/nexus-page.md)"
+    next:     "the user tries 0.1.2, then workshop the look, then the user decides on publishing (docs/nexus-page.md)"
     trackers: [docs/brief.md]
     review:   2026-12-22

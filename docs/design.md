@@ -43,7 +43,10 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   are readable on both tabs. None of the 77 component recipes it looked at has more than one component tile.
   On UPGRADES the tile's top is about 100 px below the tab line and a line of the note is 24 px, so a chained note of four
   lines or more would reach the tabs (worked out from the picture, not seen). 0.1.2 puts it below the tile on that tab.
-- Not tested: refunds, holding the real button, several tiers in one craft, several ingredients.
+- 23 Dec 2026, 0.1.2, same source (its craft-012-chain): a craft and an upgrade that each chain through two lower tiers went
+  through with exactly the counts of `scripts/plan.py`. The three-line note touches nothing on either tab. A recipe that
+  cannot be covered is still blocked. None of the 77 recipes on that save costs more than one kind of component.
+- Not tested in the game: refunds, holding the real button, a recipe with several component tiles (none known).
 
 ## Traps
 
@@ -57,5 +60,5 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 
 ## Not known until it runs in the game
 
-- Whether a chained note of four lines or more reads well (above the tile on CRAFTING, below it on UPGRADES).
+- Whether a note through three or more tiers reads well; two tiers take three lines.
 - Whether giving the made components shows a loot message: none was visible about 1 s after a craft, in one picture.
