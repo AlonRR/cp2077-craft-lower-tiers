@@ -15,7 +15,7 @@ components can make up the difference, the craft goes ahead and uses them.
 
 It covers crafting and gear upgrades at the crafting screen, not cyberware upgrades at a ripperdoc.
 
-**Status:** in development, not released yet.
+**Status:** 0.3.0, tested on game version 2.51.
 
 ## Requirements
 

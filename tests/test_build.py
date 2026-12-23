@@ -3,10 +3,13 @@ import zipfile
 import build_mod
 
 
-def test_zip_holds_exactly_the_scripts_at_the_games_path(tmp_path):
+def test_zip_holds_exactly_the_scripts_and_the_licence_in_the_mods_folder(tmp_path):
     out = build_mod.build(tmp_path)
     names = sorted(zipfile.ZipFile(out).namelist())
-    assert names == [f"r6/scripts/CraftLowerTiers/{n}.reds" for n in ("Crafting", "Planner", "Recipe", "Rows", "Settings")]
+    files = ["Crafting.reds", "LICENSE.txt", "Planner.reds", "Recipe.reds", "Rows.reds", "Settings.reds"]
+    assert names == [f"r6/scripts/CraftLowerTiers/{n}" for n in files]
+    licence = zipfile.ZipFile(out).read("r6/scripts/CraftLowerTiers/LICENSE.txt").decode("utf-8")
+    assert licence == (build_mod.ROOT / "LICENSE").read_text(encoding="utf-8")
     assert build_mod.version() in out.name
 
 

@@ -78,8 +78,8 @@ The setting has no picture yet.
   the text above, version 0.3.0, three pictures (three older ones, at the old rate, are hidden from the gallery), tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
   and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. Still empty, and needed before
   Nexus allows publishing: the file.
-- MIT asks for its notice to travel with copies: put `LICENSE` in the zip before the release.
-- The user's own try (T5, 23 Dec 2026). The look workshop is done (D6 (b), 23 Dec 2026).
+- MIT asks for its notice to travel with copies: the zip carries it as `LICENSE.txt` in the mod's folder (23 Dec 2026).
+- The user's own try is done (T5, 23 Dec 2026, on 0.3.0). The look workshop is done (D6 (b), 23 Dec 2026).
 - The refund line above comes from reading the game's code; no refund has been seen in a test yet.
 - Set the version here and in `pyproject.toml`, build from the tagged commit, and make the GitHub repository public first, so the
   Source link works. GitHub description: "Cyberpunk 2077 2.51 mod: craft and upgrade using lower-tier components when a tier runs short".
