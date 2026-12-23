@@ -1,6 +1,6 @@
 # Nexus page draft
 
-The text for the mod's Nexus Mods page. Nothing is published from here: the upload is the user's decision, under its own ID.
+The text for the mod's Nexus Mods page. Publishing was approved on 23 Dec 2026 (A9); a later upload is the user's decision, under its own ID.
 
 ## Fields
 
@@ -10,7 +10,7 @@ The text for the mod's Nexus Mods page. Nothing is published from here: the uplo
 - **Game version:** 2.51
 - **Requirements:** redscript. Optional: Mod Settings, for choosing your own rate.
 - **Permissions:** MIT (D1 (a), 23 Dec 2026): changes, reuse, modpacks and collections allowed, with the notice kept.
-- **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers`, private until the user makes it public (A2, 23 Dec 2026).
+- **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers`, public (A8, 23 Dec 2026).
 - **AI disclosure (Nexus asks for it):** "The code and this page's text were drafted with an LLM agent. The mod contains no
   generated art, voices or music."
 

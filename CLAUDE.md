@@ -8,6 +8,6 @@ the end of every reply, question IDs, commits as `type(scope): summary`, Gitea o
 - **Never commit a save file or game files**, the game's decompiled scripts included.
 - **No machine detail in tracked files**: no drive letters, user names, host names or absolute paths.
 - **No release ships a known defect.** Publishing anywhere is the user's decision under its own ID.
-- **GitHub mirror** (`AlonRR/cp2077-craft-lower-tiers`, private; A2, 23 Dec 2026). Standing approval (A4, 23 Dec 2026): push
-  `main` to it after each Gitea push, fast-forward only, never force, secret gate on. Tags, other branches and making it public
-  still need the user's yes.
+- **GitHub mirror** (`AlonRR/cp2077-craft-lower-tiers`, made on A2, public on A8, 23 Dec 2026). The standing approval to
+  push `main` after each Gitea push (A4, 23 Dec 2026) was given while it was private: ask before relying on it. Never force,
+  secret gate on. Tags and other branches need the user's yes each time.

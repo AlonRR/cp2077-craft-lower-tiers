@@ -1,6 +1,6 @@
 # .repo-status -- the publish decision, where tooling can read it.
 # Template: publish-status.example in repo-secret-scan. One of: never | maybe | not-yet | ready | public.
 
-publish: not-yet
-reason:  the user means to ship it (22 Dec 2026) after workshopping the look; written as if public from the first commit
-review:  2026-12-22
+publish: public
+reason:  the user approved making it public (A8, 23 Dec 2026); the full history was scanned first and is clean
+review:  2026-12-23
