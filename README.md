@@ -3,8 +3,10 @@
 A mod for Cyberpunk 2077 (PC, game version 2.51). Short of a component tier for a craft or an upgrade? If your lower-tier
 components can make up the difference, the craft goes ahead and uses them.
 
-- **Same screen, same button.** An ingredient your lower tiers can cover is no longer red. A yellow note beside it says what
-  will be used, for example "1 made from 10 Tier 4". Hold the game's own craft or upgrade button as usual.
+- **Same screen, same button.** An ingredient your lower tiers can cover turns green instead of red. The lower tiers it
+  needs appear beside it as the game's own component tiles, joined by arrows. Hold the craft or upgrade button as usual.
+- **The cost is in the tiles.** Each tile shows what you have and what will be used, for example 60/50. A green number such
+  as +5 is how many of that tier will be made.
 - **Only what is missing.** It uses your own components of the right tier first and makes exactly the shortfall.
 - **Several tiers deep.** If Tier 4 is short too, Tier 3 can make the Tier 4 that makes the Tier 5.
 - **The whole recipe is planned first.** Components the recipe needs itself are never used up to make another tier. If
@@ -40,7 +42,7 @@ Without Mod Settings the rate is 10.
 - **Perks that refund a craft:** the lower-tier components are still spent, and you keep the higher-tier ones made from them.
 - **Auto Component Upgrade** can be used alongside: tested together, it changed nothing while the crafting screen was open.
 - **Other crafting mods:** every hook calls the game's own code, so mods that change recipe costs should keep working.
-- **Language:** the yellow note and the setting are in English only.
+- **Language:** the setting's text is in English only.
 
 ## Development
 

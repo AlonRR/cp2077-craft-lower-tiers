@@ -25,7 +25,8 @@ Short of a component tier? Craft and upgrade anyway: lower-tier components cover
 
 [size=4][b]What it does[/b][/size]
 [list]
-[*][b]Same screen, same button.[/b] An ingredient your lower tiers can cover is no longer red. A yellow note beside it says what will be used, for example "1 made from 10 Tier 4". Hold the craft or upgrade button as usual.
+[*][b]Same screen, same button.[/b] An ingredient your lower tiers can cover turns green instead of red. The lower tiers it needs appear beside it as the game's own component tiles, joined by arrows. Hold the craft or upgrade button as usual.
+[*][b]The cost is in the tiles.[/b] Each tile shows what you have and what will be used, for example 60/50. A green number such as +5 is how many of that tier will be made.
 [*][b]Only what is missing.[/b] Your own components of the right tier are used first, and only the shortfall is made.
 [*][b]Several tiers deep.[/b] If Tier 4 is short too, Tier 3 can make the Tier 4 that makes the Tier 5.
 [*][b]No surprises.[/b] Components the recipe needs itself are never used up to make another tier. If the gap can't be covered, nothing is converted and the button stays blocked, as in the unmodded game.
@@ -39,7 +40,7 @@ Ten components of one tier make one of the next. With Mod Settings installed you
 [list]
 [*]Cyberware upgrades at a ripperdoc are not covered.
 [*]It never breaks higher tiers down into lower ones.
-[*]The note and the setting are in English only.
+[*]The setting's text is in English only.
 [/list]
 
 [size=4][b]Requirements[/b][/size]
@@ -68,16 +69,17 @@ MIT licence. The code is on GitHub: [url=https://github.com/AlonRR/cp2077-craft-
 
 ## Images wanted
 
-From the final look, full size, checked before upload: a covered craft; a covered upgrade; a chained note; the setting.
+From 0.2.1 in the game, cropped to the crafting screen: the tiles up close (the main image); a covered craft; a covered upgrade.
+The setting has no picture yet.
 
 ## Before publishing
 
 - **Draft made 23 Dec 2026 (A3):** Nexus mod 42002, unpublished: https://www.nexusmods.com/cyberpunk2077/mods/42002. Saved:
-  the text above, version 0.1.2, tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
+  the text above, version 0.2.1, three pictures, tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
   and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. Still empty, and needed before
-  Nexus allows publishing: at least one image and the file.
+  Nexus allows publishing: the file.
 - MIT asks for its notice to travel with copies: put `LICENSE` in the zip before the release.
-- The user's own try, and the look workshop. (The chained note passed in the game, 0.1.2, 23 Dec 2026.)
+- The user's own try (T5, 23 Dec 2026). The look workshop is done (D6 (b), 23 Dec 2026).
 - The refund line above comes from reading the game's code; no refund has been seen in a test yet.
 - Set the version here and in `pyproject.toml`, build from the tagged commit, and make the GitHub repository public first, so the
   Source link works. GitHub description: "Cyberpunk 2077 2.51 mod: craft and upgrade using lower-tier components when a tier runs short".
