@@ -65,8 +65,14 @@ recipe does not use, so a mod can fill the spare ones with `SetupData`; the game
 the branch `look-tiles`, tries this: option (a) on the board, one tile per lower tier, reading "in stock / needed". Options (b)
 the same with arrows and (c) one tile with the details on hover are drawings only.
 
+Checked in game 2.51 on 23 Dec 2026 (0.2.0, the two chained stocks of the 0.1.2 check): CRAFTING puts the tiles in one centred
+row above the button, UPGRADES in one column left of the weapon card, nothing overlaps, and the amounts spent were as planned.
+A recipe that can't be covered, picked right after, showed its one red tile and no leftovers. CRAFTING has 5 tile slots and
+UPGRADES 8, so a chain over all five tiers just fits; a tile past the last slot would not be shown. The hidden tiles keep the
+last recipe's data, which no other crafting script reads.
+
 ## Not known until it runs in the game
 
-- Where the game places the spare tiles on each tab, and whether they reach the weapon card on UPGRADES (0.2.0).
+- The hover text of a lower tier's tile, and five tiles in a row on CRAFTING (0.2.0).
 - Whether a note through three or more tiers reads well; two tiers take three lines.
 - Whether giving the made components shows a loot message: none was visible about 1 s after a craft, in one picture.
