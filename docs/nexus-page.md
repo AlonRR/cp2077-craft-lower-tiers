@@ -11,8 +11,8 @@ The text for the mod's Nexus Mods page. Nothing is published from here: the uplo
 - **Requirements:** redscript. Optional: Mod Settings, for changing the rate.
 - **Permissions:** MIT (D1 (a), 23 Dec 2026): changes, reuse, modpacks and collections allowed, with the notice kept.
 - **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers`, private until the user makes it public (A2, 23 Dec 2026).
-- **AI disclosure (Nexus asks at upload):** yes. The code and this text were drafted with an LLM agent, and reviewed and
-  tested by the author.
+- **AI disclosure (Nexus asks for it):** "The code and this page's text were drafted with an LLM agent. The mod contains no
+  generated art, voices or music."
 
 ## Summary (the one-line field)
 
@@ -72,6 +72,11 @@ From the final look, full size, checked before upload: a covered craft; a covere
 
 ## Before publishing
 
+- **Draft made 23 Dec 2026 (A3):** Nexus mod 42002, unpublished: https://www.nexusmods.com/cyberpunk2077/mods/42002. Saved:
+  the text above, version 0.1.2, tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
+  and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. Still empty, and needed before
+  Nexus allows publishing: at least one image and the file.
+- MIT asks for its notice to travel with copies: put `LICENSE` in the zip before the release.
 - The chained note seen in the game (0.1.2), the user's own try, and the look workshop.
 - The refund line above comes from reading the game's code; no refund has been seen in a test yet.
 - Set the version here and in `pyproject.toml`, build from the tagged commit, and make the GitHub repository public first, so the
