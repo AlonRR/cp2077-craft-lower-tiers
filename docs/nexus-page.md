@@ -76,8 +76,9 @@ The setting has no picture yet.
 
 - **Draft made 23 Dec 2026 (A3):** Nexus mod 42002, unpublished: https://www.nexusmods.com/cyberpunk2077/mods/42002. Saved:
   the text above, version 0.3.0, three pictures (three older ones, at the old rate, are hidden from the gallery), tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
-  and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. Still empty, and needed before
-  Nexus allows publishing: the file.
+  and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. The 0.3.0 zip
+  (SHA-256 `f365d9f4...`, built from tag `v0.3.0`) is its main file since 23 Dec 2026, so Nexus now allows publishing. When
+  adding a file, set its version by hand: Nexus guesses "1" and copies that to the mod's version.
 - MIT asks for its notice to travel with copies: the zip carries it as `LICENSE.txt` in the mod's folder (23 Dec 2026).
 - The user's own try is done (T5, 23 Dec 2026, on 0.3.0). The look workshop is done (D6 (b), 23 Dec 2026).
 - The refund line above comes from reading the game's code; no refund has been seen in a test yet.
