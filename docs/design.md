@@ -67,6 +67,10 @@ count is Raj Medium 38, the gaps are 20 (row) and 10 (column) and are widened to
 two upgrade cards is `icon_compare_lower` in `atlas_common.inkatlas`, turned -90 degrees, at twice its size, `MainColors.Green`.
 When a plan needs more tiles than the screen has, only the recipe's own tiles show, in green.
 
+Checked in game 2.51 on 23 Dec 2026 (0.2.1): both chained stocks show the arrows, gains and order above and spend as planned;
+no mark touches an icon or a tile. A recipe that can't be covered, and one that needs no conversion, picked right after a
+converted one, look as without the mod. Three tiles are about 8 px wider than the CRAFT button on each side at 2560 x 1440.
+
 How it was reached:
 
 The user wants it to look like part of the game. The screen spawns `m_maxIngredientCount` ingredient tiles and hides the ones a
@@ -82,6 +86,6 @@ last recipe's data, which no other crafting script reads.
 
 ## Not known until it runs in the game
 
-- The hover text of a lower tier's tile, and five tiles in a row on CRAFTING (0.2.0).
+- The hover text of a lower tier's tile, and four or five tiles in a row on CRAFTING, wider than the button (0.2.1).
 - Whether a note through three or more tiers reads well; two tiers take three lines.
 - Whether giving the made components shows a loot message: none was visible about 1 s after a craft, in one picture.
