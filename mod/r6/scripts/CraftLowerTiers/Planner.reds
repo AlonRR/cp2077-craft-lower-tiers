@@ -73,6 +73,35 @@ public abstract class CLTPlanner {
     return asked;
   }
 
+  public static func MakesAnything(made: array<Int32>) -> Bool {
+    let i: Int32 = 0;
+    while i < ArraySize(made) {
+      if made[i] > 0 {
+        return true;
+      }
+      i += 1;
+    }
+    return false;
+  }
+
+  // The tiers that get a tile, in the order they stand on the screen: lowest first when rising, highest first otherwise.
+  public static func Shown(asked: array<Int32>, rising: Bool) -> array<Int32> {
+    let tiers: array<Int32>;
+    let tier: Int32;
+    let i: Int32 = 0;
+    while i < ArraySize(asked) {
+      tier = i;
+      if !rising {
+        tier = ArraySize(asked) - 1 - i;
+      }
+      if asked[tier] > 0 {
+        ArrayPush(tiers, tier);
+      }
+      i += 1;
+    }
+    return tiers;
+  }
+
   // The most crafts (up to limit) whose whole need can be covered. need is the cost of one craft.
   public static func MaxBatch(have: array<Int32>, need: array<Int32>, rate: Int32, limit: Int32) -> Int32 {
     let scaled: array<Int32>;

@@ -6,6 +6,7 @@ public class CLTFamily {
   public let firstTier: Int32;
   public let have: array<Int32>;
   public let need: array<Int32>;
+  public let base: array<Int32>;  // need, before any perk's discount
   public let total: array<Int32>;  // need, for the planned number of crafts
   public let made: array<Int32>;
 
@@ -15,8 +16,16 @@ public class CLTFamily {
     self.firstTier = firstTier;
     ArrayResize(self.have, ArraySize(ids));
     ArrayResize(self.need, ArraySize(ids));
+    ArrayResize(self.base, ArraySize(ids));
     return self;
   }
+}
+
+// One ingredient tile: what the game shows in it, and what the plan adds.
+public class CLTTile {
+  public let data: IngredientData;
+  public let gain: Int32;      // how many the plan makes
+  public let feedsNext: Bool;  // the tier above is made from it
 }
 
 // A whole recipe against the player's inventory. Planned over all its ingredients at once and all or nothing: when any
@@ -27,11 +36,13 @@ public class CLTRecipe {
   private let m_families: array<ref<CLTFamily>>;
   private let m_others: array<IngredientData>;  // weapons, clothing and anything else no family covers
   private let m_covered: Bool;
+  private let m_amount: Int32;
 
   // amount: how many crafts to plan for.
   public static func Plan(owner: wref<GameObject>, const cost: script_ref<array<IngredientData>>, amount: Int32) -> ref<CLTRecipe> {
     let self = new CLTRecipe();
     self.m_owner = owner;
+    self.m_amount = amount;
     self.m_rate = CLTSettings.Rate(owner.GetGame());
     self.AddFamilies();
     self.Read(cost);
@@ -60,6 +71,7 @@ public class CLTRecipe {
     while i < ArraySize(Deref(cost)) {
       if this.Find(Deref(cost)[i].id.GetID(), family, tier) {
         family.need[tier] += Deref(cost)[i].quantity;
+        family.base[tier] += Deref(cost)[i].baseQuantity;
       } else {
         ArrayPush(this.m_others, Deref(cost)[i]);
       }
@@ -148,55 +160,51 @@ public class CLTRecipe {
     }
   }
 
-  // The whole cost as the game's ingredient tiles: the recipe's own components, then every lower tier the plan draws on.
+  // The whole cost as ingredient tiles: every component the plan asks for, tier by tier, then the rest of the recipe.
   // Quantities are for all the planned crafts. Empty when nothing has to be made.
-  public func Tiles() -> array<IngredientData> {
-    let tiles: array<IngredientData>;
-    let lower: array<IngredientData>;
+  public func Tiles(rising: Bool) -> array<ref<CLTTile>> {
+    let tiles: array<ref<CLTTile>>;
     let asked: array<Int32>;
-    let i: Int32;
+    let makes: Bool = false;
     if !this.m_covered {
       return tiles;
     }
     for family in this.m_families {
+      makes = makes || CLTPlanner.MakesAnything(family.made);
       asked = CLTPlanner.Asked(family.made, family.total, this.m_rate);
-      i = ArraySize(asked) - 1;
-      while i >= 0 {
-        if family.total[i] > 0 {
-          ArrayPush(tiles, this.Tile(family, i, asked[i]));
-        } else {
-          if asked[i] > 0 {
-            ArrayPush(lower, this.Tile(family, i, asked[i]));
-          }
-        }
-        i -= 1;
+      for tier in CLTPlanner.Shown(asked, rising) {
+        ArrayPush(tiles, this.Tile(family, tier, asked[tier]));
       }
     }
-    if ArraySize(lower) == 0 {
-      ArrayClear(tiles);
+    for other in this.m_others {
+      ArrayPush(tiles, this.OtherTile(other));
     }
-    for tile in lower {
-      ArrayPush(tiles, tile);
+    if !makes {
+      ArrayClear(tiles);
     }
     return tiles;
   }
 
-  private func Tile(family: ref<CLTFamily>, tier: Int32, asked: Int32) -> IngredientData {
-    let tile: IngredientData;
-    tile.id = TweakDBInterface.GetItemRecord(family.ids[tier]);
-    tile.quantity = asked;
-    tile.baseQuantity = asked;
-    tile.inventoryQuantity = family.have[tier];
+  private func Tile(family: ref<CLTFamily>, tier: Int32, asked: Int32) -> ref<CLTTile> {
+    let tile = new CLTTile();
+    tile.data.id = TweakDBInterface.GetItemRecord(family.ids[tier]);
+    tile.data.quantity = asked;
+    tile.data.baseQuantity = asked;
+    if asked == family.total[tier] {
+      // Only the recipe asks for it, so its hover text can still show a perk's discount.
+      tile.data.baseQuantity = CLTPlanner.Scale(family.base[tier], this.m_amount);
+    }
+    tile.data.inventoryQuantity = family.have[tier];
+    tile.gain = family.made[tier];
+    tile.feedsNext = tier + 1 < ArraySize(family.made) && family.made[tier + 1] > 0;
     return tile;
   }
 
-  // The text for one ingredient's row; empty when the plan does not touch it.
-  public func RowNote(id: TweakDBID) -> String {
-    let family: ref<CLTFamily>;
-    let tier: Int32;
-    if !this.m_covered || !this.Find(id, family, tier) {
-      return "";
-    }
-    return CLTPlanner.RowNote(family.made, family.need, this.m_rate, family.firstTier, tier);
+  private func OtherTile(other: IngredientData) -> ref<CLTTile> {
+    let tile = new CLTTile();
+    tile.data = other;
+    tile.data.quantity = CLTPlanner.Scale(other.quantity, this.m_amount);
+    tile.data.baseQuantity = CLTPlanner.Scale(other.baseQuantity, this.m_amount);
+    return tile;
   }
 }

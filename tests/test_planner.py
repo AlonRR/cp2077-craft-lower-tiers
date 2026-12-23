@@ -173,3 +173,18 @@ def test_the_converter_refuses_what_it_cannot_run(line):
 ])
 def test_asked_counts_what_each_tier_must_supply(planner, have, need, asked):
     assert planner.Asked(planner.Made(have, need, 10), need, 10) == asked
+
+
+@pytest.mark.parametrize("asked,rising,tiers", [
+    ([0, 50, 10, 12], True, [1, 2, 3]),
+    ([0, 50, 10, 12], False, [3, 2, 1]),
+    ([0, 20, 0, 5, 0], True, [1, 3]),   # a tier nothing asks for has no tile
+    ([0, 0, 0], True, []),
+])
+def test_shown_lists_the_tiers_with_a_tile_in_screen_order(planner, asked, rising, tiers):
+    assert planner.Shown(asked, rising) == tiers
+
+
+@pytest.mark.parametrize("made,anything", [([0, 0, 5, 1], True), ([0, 1, 0], True), ([0, 0, 0], False), ([], False)])
+def test_makes_anything_tells_a_plan_from_a_plain_craft(planner, made, anything):
+    assert planner.MakesAnything(made) == anything

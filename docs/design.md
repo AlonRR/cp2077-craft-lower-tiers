@@ -58,7 +58,16 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   sentence does not fit inside. On CRAFTING the space above is free and the button is about 20 px below; on UPGRADES the
   space below is free and the tabs are above.
 
-## The look (open: D6, asked 23 Dec 2026)
+## The look (D6 (b) with a "+number", 23 Dec 2026)
+
+Decided by the user: the game's own tiles joined by arrows, each tile the plan adds to showing its gain ("+5"). Built in 0.2.1:
+lowest tier first in the row on CRAFTING, highest first in the column on UPGRADES, arrows always towards the tier being made.
+Values read from the screen's own layout (`crafting` library, game 2.51), so the marks match it: a tile is 216 x 194 units, its
+count is Raj Medium 38, the gaps are 20 (row) and 10 (column) and are widened to 48 and 36 for the arrows; the arrow between the
+two upgrade cards is `icon_compare_lower` in `atlas_common.inkatlas`, turned -90 degrees, at twice its size, `MainColors.Green`.
+When a plan needs more tiles than the screen has, only the recipe's own tiles show, in green.
+
+How it was reached:
 
 The user wants it to look like part of the game. The screen spawns `m_maxIngredientCount` ingredient tiles and hides the ones a
 recipe does not use, so a mod can fill the spare ones with `SetupData`; the game hides them again before each recipe. 0.2.0, on
