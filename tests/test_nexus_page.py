@@ -1,0 +1,16 @@
+import re
+
+import build_mod
+
+
+def test_the_page_names_the_version_that_is_built():
+    page = (build_mod.ROOT / "docs/nexus-page.md").read_text(encoding="utf-8")
+    assert re.findall(r"^- \*\*Version:\*\* (\S+)$", page, re.M) == [build_mod.version()]
+
+
+def test_every_bbcode_tag_is_closed():
+    page = (build_mod.ROOT / "docs/nexus-page.md").read_text(encoding="utf-8")
+    code = page.split("```bbcode\n")[1].split("```")[0]
+    for tag in ("b", "i", "size", "list", "url"):
+        opened = len(re.findall(rf"\[{tag}(?:=[^\]]*)?\]", code))
+        assert opened == code.count(f"[/{tag}]") > 0

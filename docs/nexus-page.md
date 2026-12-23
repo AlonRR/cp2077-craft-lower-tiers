@@ -1,0 +1,78 @@
+# Nexus page draft
+
+The text for the mod's Nexus Mods page. Nothing is published from here: the upload is the user's decision, under its own ID.
+
+## Fields
+
+- **Name:** Craft from Lower Tiers
+- **Version:** 0.1.2
+- **Category:** Gameplay
+- **Game version:** 2.51
+- **Requirements:** redscript. Optional: Mod Settings, for changing the rate.
+- **Permissions:** open, as MIT (proposed): changes, reuse, modpacks and collections allowed, with the notice kept.
+- **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers` (not created yet).
+- **AI disclosure (Nexus asks at upload):** yes. The code and this text were drafted with an LLM agent, and reviewed and
+  tested by the author.
+
+## Summary (the one-line field)
+
+Short of a component tier? Craft and upgrade anyway: lower-tier components cover the gap, with the cost shown before you confirm.
+
+## Description (BBCode, ready to paste)
+
+```bbcode
+[b]Craft from Lower Tiers[/b] lets you craft or upgrade when you are short of one component tier but have plenty of the tiers below. The missing components are made from the lower ones as you craft.
+
+[size=4][b]What it does[/b][/size]
+[list]
+[*][b]Same screen, same button.[/b] An ingredient your lower tiers can cover is no longer red. A yellow note beside it says what will be used, for example "1 made from 10 Tier 4". Hold the craft or upgrade button as usual.
+[*][b]Only what is missing.[/b] Your own components of the right tier are used first, and only the shortfall is made.
+[*][b]Several tiers deep.[/b] If Tier 4 is short too, Tier 3 can make the Tier 4 that makes the Tier 5.
+[*][b]No surprises.[/b] Components the recipe needs itself are never used up to make another tier. If the gap can't be covered, nothing is converted and the button stays blocked, as in the unmodded game.
+[*][b]Kinds stay apart.[/b] Item, upgrade and quickhack components each convert only within their own kind, and only upwards.
+[/list]
+
+[size=4][b]The rate[/b][/size]
+Ten components of one tier make one of the next. With Mod Settings installed you can change that to anything from 1 to 50.
+
+[size=4][b]What it doesn't do[/b][/size]
+[list]
+[*]Cyberware upgrades at a ripperdoc are not covered.
+[*]It never breaks higher tiers down into lower ones.
+[*]The note and the setting are in English only.
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]redscript
+[*]Optional: Mod Settings, to change the rate
+[/list]
+
+[size=4][b]Install and uninstall[/b][/size]
+Use a mod manager, or extract the zip into the game folder. To uninstall, remove it with the mod manager or delete [i]r6/scripts/CraftLowerTiers[/i]. The mod adds no items and stores no data of its own.
+
+[size=4][b]Compatibility[/b][/size]
+[list]
+[*]Built and tested on game version 2.51.
+[*][b]Auto Component Upgrade[/b] can be used alongside. In testing it changed nothing while the crafting screen was open.
+[*]Every hook calls the game's own code, so mods that change recipe costs should keep working.
+[*]If a perk refunds a craft, the lower-tier components are still spent, and you keep the higher-tier ones made from them.
+[/list]
+
+[size=4][b]If something goes wrong[/b][/size]
+Post the item you were crafting, your component counts before and after, your game version and the end of [i]r6/logs/redscript_rCURRENT.log[/i].
+
+[size=4][b]Source[/b][/size]
+MIT licence. The code is on GitHub: [url=https://github.com/AlonRR/cp2077-craft-lower-tiers]AlonRR/cp2077-craft-lower-tiers[/url]
+```
+
+## Images wanted
+
+From the final look, full size, checked before upload: a covered craft; a covered upgrade; a chained note; the setting.
+
+## Before publishing
+
+- The chained note seen in the game (0.1.2), the user's own try, and the look workshop.
+- The refund line above comes from reading the game's code; no refund has been seen in a test yet.
+- Set the version here and in `pyproject.toml`, build from the tagged commit, and create the GitHub repository first, so the
+  Source link works. GitHub description: "Cyberpunk 2077 2.51 mod: craft and upgrade using lower-tier components when a tier runs short".

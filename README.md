@@ -1,16 +1,59 @@
 # Craft from Lower Tiers
 
-A Cyberpunk 2077 mod, in development. When a craft or gear upgrade is short of a component tier, it covers the gap with
-components of lower tiers and shows what will be used, instead of blocking the craft with a red row.
+A mod for Cyberpunk 2077 (PC, game version 2.51). Short of a component tier for a craft or an upgrade? If your lower-tier
+components can make up the difference, the craft goes ahead and uses them.
 
-Nothing is released yet, and it has not been run in the game. The goal is in [docs/brief.md](docs/brief.md), how it works in
-[docs/design.md](docs/design.md).
+- **Same screen, same button.** An ingredient your lower tiers can cover is no longer red. A yellow note beside it says what
+  will be used, for example "1 made from 10 Tier 4". Hold the game's own craft or upgrade button as usual.
+- **Only what is missing.** It uses your own components of the right tier first and makes exactly the shortfall.
+- **Several tiers deep.** If Tier 4 is short too, Tier 3 can make the Tier 4 that makes the Tier 5.
+- **The whole recipe is planned first.** Components the recipe needs itself are never used up to make another tier. If
+  anything cannot be covered, nothing is converted and the button stays blocked, as in the unmodded game.
+- **Kinds stay apart.** Item, upgrade and quickhack components each convert only within their own kind, and only upwards.
 
-- Ten components of one tier make one of the next (adjustable with Mod Settings, which is optional).
-- Item, upgrade and quickhack components each convert only within their own kind, and only upwards.
-- Covers crafting and gear upgrades at the crafting screen, not cyberware at a ripperdoc.
-- Requires redscript.
+It covers crafting and gear upgrades at the crafting screen, not cyberware upgrades at a ripperdoc.
 
-Tests: `uv run pytest`. Build: `uv run scripts/build_mod.py` writes the zip to `out/`.
+**Status:** in development, not released yet.
+
+## Requirements
+
+- [redscript](https://github.com/jac3km4/redscript) (built and tested with 0.5.32)
+- Optional: [Mod Settings](https://github.com/jackhumbert/mod_settings), to change the rate in the game's menu
+
+## Install
+
+Install the zip with a mod manager, or extract it into the game folder (the one holding `bin` and `r6`). It adds one folder,
+`r6/scripts/CraftLowerTiers/`.
+
+**Uninstall:** remove it with the mod manager, or delete that folder. The mod adds no items and stores no data of its own.
+
+## Setting
+
+| Setting (with Mod Settings) | Default | Range |
+|---|---|---|
+| Lower-tier components for 1 higher | 10 | 1 to 50 |
+
+Without Mod Settings the rate is 10.
+
+## Good to know
+
+- **Perks that refund a craft:** the lower-tier components are still spent, and you keep the higher-tier ones made from them.
+- **Auto Component Upgrade** can be used alongside: tested together, it changed nothing while the crafting screen was open.
+- **Other crafting mods:** every hook calls the game's own code, so mods that change recipe costs should keep working.
+- **Language:** the yellow note and the setting are in English only.
+
+## Development
+
+- **Tests:** `uv run pytest`. They run the shipped planner, `Planner.reds`, translated to Python, and compare it with an
+  exhaustive search.
+- **The zip:** `uv run scripts/build_mod.py` writes it to `out/`.
+- **Compile check:** `scripts/sandbox_compile.ps1`, in a Linux VM with redscript, against your own copy of the game's script
+  bundle. No game files are in this repository.
+- **Expected counts for a play test:** `uv run python scripts/plan.py --help`.
+- **How it works, and what was checked:** [docs/design.md](docs/design.md).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
 
 _Parts of this repository were drafted with the help of an LLM agent; reviewed and verified locally._
