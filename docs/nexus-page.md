@@ -5,7 +5,7 @@ The text for the mod's Nexus Mods page. Nothing is published from here: the uplo
 ## Fields
 
 - **Name:** Craft from Lower Tiers
-- **Version:** 0.1.2
+- **Version:** 0.2.0
 - **Category:** Gameplay
 - **Game version:** 2.51
 - **Requirements:** redscript. Optional: Mod Settings, for changing the rate.

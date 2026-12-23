@@ -1,6 +1,6 @@
 [project]
 name = "cp2077-craft-lower-tiers"
-version = "0.1.2"
+version = "0.2.0"
 description = "Craft from Lower Tiers, a Cyberpunk 2077 mod: offline tests and build script"
 requires-python = ">=3.11"
 dependencies = []

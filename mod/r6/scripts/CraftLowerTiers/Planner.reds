@@ -58,6 +58,21 @@ public abstract class CLTPlanner {
     return changes;
   }
 
+  // What each tier must supply in all: the recipe's own need, and what the tier above it is made from.
+  public static func Asked(made: array<Int32>, need: array<Int32>, rate: Int32) -> array<Int32> {
+    let asked: array<Int32>;
+    let i: Int32 = 0;
+    ArrayResize(asked, ArraySize(need));
+    while i < ArraySize(need) {
+      asked[i] = need[i];
+      if i + 1 < ArraySize(made) {
+        asked[i] += made[i + 1] * rate;
+      }
+      i += 1;
+    }
+    return asked;
+  }
+
   // The most crafts (up to limit) whose whole need can be covered. need is the cost of one craft.
   public static func MaxBatch(have: array<Int32>, need: array<Int32>, rate: Int32, limit: Int32) -> Int32 {
     let scaled: array<Int32>;

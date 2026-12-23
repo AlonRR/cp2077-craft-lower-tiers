@@ -6,6 +6,7 @@ public class CLTFamily {
   public let firstTier: Int32;
   public let have: array<Int32>;
   public let need: array<Int32>;
+  public let total: array<Int32>;  // need, for the planned number of crafts
   public let made: array<Int32>;
 
   public static func Create(ids: array<TweakDBID>, firstTier: Int32) -> ref<CLTFamily> {
@@ -102,6 +103,7 @@ public class CLTRecipe {
         ArrayPush(scaled, CLTPlanner.Scale(family.need[i], amount));
         i += 1;
       }
+      family.total = scaled;
       family.made = CLTPlanner.Made(family.have, scaled, this.m_rate);
       if ArraySize(family.made) == 0 {
         this.m_covered = false;
@@ -144,6 +146,48 @@ public class CLTRecipe {
         i += 1;
       }
     }
+  }
+
+  // The whole cost as the game's ingredient tiles: the recipe's own components, then every lower tier the plan draws on.
+  // Quantities are for all the planned crafts. Empty when nothing has to be made.
+  public func Tiles() -> array<IngredientData> {
+    let tiles: array<IngredientData>;
+    let lower: array<IngredientData>;
+    let asked: array<Int32>;
+    let i: Int32;
+    if !this.m_covered {
+      return tiles;
+    }
+    for family in this.m_families {
+      asked = CLTPlanner.Asked(family.made, family.total, this.m_rate);
+      i = ArraySize(asked) - 1;
+      while i >= 0 {
+        if family.total[i] > 0 {
+          ArrayPush(tiles, this.Tile(family, i, asked[i]));
+        } else {
+          if asked[i] > 0 {
+            ArrayPush(lower, this.Tile(family, i, asked[i]));
+          }
+        }
+        i -= 1;
+      }
+    }
+    if ArraySize(lower) == 0 {
+      ArrayClear(tiles);
+    }
+    for tile in lower {
+      ArrayPush(tiles, tile);
+    }
+    return tiles;
+  }
+
+  private func Tile(family: ref<CLTFamily>, tier: Int32, asked: Int32) -> IngredientData {
+    let tile: IngredientData;
+    tile.id = TweakDBInterface.GetItemRecord(family.ids[tier]);
+    tile.quantity = asked;
+    tile.baseQuantity = asked;
+    tile.inventoryQuantity = family.have[tier];
+    return tile;
   }
 
   // The text for one ingredient's row; empty when the plan does not touch it.

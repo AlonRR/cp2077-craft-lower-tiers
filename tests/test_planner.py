@@ -162,3 +162,14 @@ def test_row_note(planner, stock, first, row, text):
 def test_the_converter_refuses_what_it_cannot_run(line):
     with pytest.raises(SyntaxError):
         translate("public abstract class X {\n" + line + "\n}")
+
+
+@pytest.mark.parametrize("have,need,asked", [
+    # A chain: 1 tier 5 is made from 10 tier 4, and the 5 missing tier 4 from 50 tier 3.
+    ([0, 60, 5, 11], [0, 0, 0, 12], [0, 50, 10, 12]),
+    # The recipe's own tier 3 also supplies tier 4: 12 for the recipe and 30 for the conversion.
+    ([0, 90, 40, 2, 0], [0, 0, 12, 5, 0], [0, 20, 42, 5, 0]),
+    ([0, 0, 0, 5], [0, 0, 0, 5], [0, 0, 0, 5]),
+])
+def test_asked_counts_what_each_tier_must_supply(planner, have, need, asked):
+    assert planner.Asked(planner.Made(have, need, 10), need, 10) == asked
