@@ -10,4 +10,6 @@ dev = ["pytest"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Its own temp folder: in the shared one, pytest clears other projects' leftovers at exit, which took minutes.
+addopts = "--basetemp=.pytest_tmp"
 pythonpath = ["tests", "scripts"]

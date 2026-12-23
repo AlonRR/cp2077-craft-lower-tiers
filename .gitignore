@@ -5,3 +5,4 @@ work/
 *.dat
 .venv/
 local.md
+.pytest_tmp/
