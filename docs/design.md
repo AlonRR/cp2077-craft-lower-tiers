@@ -54,6 +54,9 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 - 23 Dec 2026, 0.1.2, same source (its craft-012-chain): a craft and an upgrade that each chain through two lower tiers went
   through with exactly the counts of `scripts/plan.py`. The three-line note touches nothing on either tab. A recipe that
   cannot be covered is still blocked. None of the 77 recipes on that save costs more than one kind of component.
+- 23 Dec 2026, 0.3.0, same source (its craft-030, setting at 0): `GetItemCraftingCost` gives 5 for 9 of 9 steps in the running
+  game. A quickhack chain (tiers 2 to 5: 0,25,2,11, cost 12 of tier 5) ended at 0,10,0,0 and an upgrade (tiers 1 to 5:
+  25,2,74,0,0, cost 75 of tier 3) at 10,0,0,0,0, both as planned. A recipe that cannot be covered stays blocked. No crash.
 - Not tested in the game: refunds, holding the real button, a recipe with several component tiles (none known).
 
 ## Traps

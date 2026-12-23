@@ -69,13 +69,13 @@ MIT licence. The code is on GitHub: [url=https://github.com/AlonRR/cp2077-craft-
 
 ## Images wanted
 
-From 0.2.1 in the game, cropped to the crafting screen: the tiles up close (the main image); a covered craft; a covered upgrade.
-The setting has no picture yet. These pictures show the old rate of 10: take new ones from 0.3.0.
+From 0.3.0 in the game, cropped to the crafting screen: the tiles up close (the main image); a covered craft; a covered upgrade.
+The setting has no picture yet.
 
 ## Before publishing
 
 - **Draft made 23 Dec 2026 (A3):** Nexus mod 42002, unpublished: https://www.nexusmods.com/cyberpunk2077/mods/42002. Saved:
-  the text as of 0.2.1 (it still gives the rate as 10), version 0.2.1, three pictures, tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
+  the text above, version 0.3.0, three pictures (three older ones, at the old rate, are hidden from the gallery), tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
   and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. Still empty, and needed before
   Nexus allows publishing: the file.
 - MIT asks for its notice to travel with copies: put `LICENSE` in the zip before the release.
