@@ -9,6 +9,7 @@ public class CLTFamily {
   public let base: array<Int32>;  // need, before any perk's discount
   public let total: array<Int32>;  // need, for the planned number of crafts
   public let made: array<Int32>;
+  public let rates: array<Int32>;  // rates[i]: how many of tier i - 1 make one of tier i
 
   public static func Create(ids: array<TweakDBID>, firstTier: Int32) -> ref<CLTFamily> {
     let self = new CLTFamily();
@@ -32,7 +33,6 @@ public class CLTTile {
 // ingredient cannot be covered, nothing is converted.
 public class CLTRecipe {
   private let m_owner: wref<GameObject>;
-  private let m_rate: Int32;
   private let m_families: array<ref<CLTFamily>>;
   private let m_others: array<IngredientData>;  // weapons, clothing and anything else no family covers
   private let m_covered: Bool;
@@ -43,9 +43,9 @@ public class CLTRecipe {
     let self = new CLTRecipe();
     self.m_owner = owner;
     self.m_amount = amount;
-    self.m_rate = CLTSettings.Rate(owner.GetGame());
     self.AddFamilies();
     self.Read(cost);
+    self.ReadStockAndRates();
     self.Solve(amount);
     return self;
   }
@@ -77,13 +77,43 @@ public class CLTRecipe {
       }
       i += 1;
     }
+  }
+
+  // Families the recipe does not use are dropped: the game asks about every recipe in the list, so each lookup counts.
+  private func ReadStockAndRates() -> Void {
+    let used: array<ref<CLTFamily>>;
+    let fixed: Int32 = CLTSettings.FixedRate(this.m_owner.GetGame());
+    let i: Int32;
     for family in this.m_families {
-      i = 0;
-      while i < ArraySize(family.ids) {
-        family.have[i] = this.Stock(family.ids[i]);
-        i += 1;
+      if CLTPlanner.HasAny(family.need) {
+        ArrayPush(used, family);
+        ArrayResize(family.rates, ArraySize(family.ids));
+        i = 0;
+        while i < ArraySize(family.ids) {
+          family.have[i] = this.Stock(family.ids[i]);
+          if i > 0 {
+            family.rates[i] = fixed > 0 ? fixed : this.GameRate(family.ids[i], family.ids[i - 1]);
+          }
+          i += 1;
+        }
       }
     }
+    this.m_families = used;
+  }
+
+  // What the game's own recipe for this component costs in the tier below, after the player's perks. 0 without such a
+  // recipe, and then the mod does not make that component either.
+  private func GameRate(id: TweakDBID, lower: TweakDBID) -> Int32 {
+    let cost: array<IngredientData>;
+    let record: wref<Item_Record> = TweakDBInterface.GetItemRecord(id);
+    if !IsDefined(record) || !IsDefined(record.CraftingData()) {
+      return 0;
+    }
+    cost = CraftingSystem.GetInstance(this.m_owner.GetGame()).GetItemCraftingCost(record);
+    if ArraySize(cost) != 1 || NotEquals(cost[0].id.GetID(), lower) {
+      return 0;
+    }
+    return cost[0].quantity;
   }
 
   private func Find(id: TweakDBID, out family: ref<CLTFamily>, out tier: Int32) -> Bool {
@@ -116,7 +146,7 @@ public class CLTRecipe {
         i += 1;
       }
       family.total = scaled;
-      family.made = CLTPlanner.Made(family.have, scaled, this.m_rate);
+      family.made = CLTPlanner.Made(family.have, scaled, family.rates);
       if ArraySize(family.made) == 0 {
         this.m_covered = false;
       }
@@ -132,7 +162,7 @@ public class CLTRecipe {
       }
     }
     for family in this.m_families {
-      result = CLTPlanner.MaxBatch(family.have, family.need, this.m_rate, result);
+      result = CLTPlanner.MaxBatch(family.have, family.need, family.rates, result);
     }
     return result;
   }
@@ -146,7 +176,7 @@ public class CLTRecipe {
       return;
     }
     for family in this.m_families {
-      changes = CLTPlanner.Changes(family.made, this.m_rate);
+      changes = CLTPlanner.Changes(family.made, family.rates);
       i = 0;
       while i < ArraySize(changes) {
         if changes[i] < 0 {
@@ -170,8 +200,8 @@ public class CLTRecipe {
       return tiles;
     }
     for family in this.m_families {
-      makes = makes || CLTPlanner.MakesAnything(family.made);
-      asked = CLTPlanner.Asked(family.made, family.total, this.m_rate);
+      makes = makes || CLTPlanner.HasAny(family.made);
+      asked = CLTPlanner.Asked(family.made, family.total, family.rates);
       for tier in CLTPlanner.Shown(asked, rising) {
         ArrayPush(tiles, this.Tile(family, tier, asked[tier]));
       }

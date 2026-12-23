@@ -1,7 +1,8 @@
 module CraftLowerTiers
 
 // The conversion maths, with no game access. tests/reds_subset.py runs this very file under Python, so keep to the subset
-// it accepts (it refuses the rest). Every array holds one component family, lowest tier first.
+// it accepts (it refuses the rest). Every array holds one component family, lowest tier first. rates[i] is how many of tier
+// i - 1 make one of tier i, or 0 when nothing does.
 
 public abstract class CLTPlanner {
 
@@ -21,7 +22,7 @@ public abstract class CLTPlanner {
   // How many of each tier must be made from the tier below it. Empty when the need cannot be covered.
   // From the top tier down: what is missing there is added, at the rate, to what is needed from the next tier down. So a
   // lower tier the recipe itself needs is never given away.
-  public static func Made(have: array<Int32>, need: array<Int32>, rate: Int32) -> array<Int32> {
+  public static func Made(have: array<Int32>, need: array<Int32>, rates: array<Int32>) -> array<Int32> {
     let made: array<Int32>;
     let none: array<Int32>;
     let forHigher: Int32 = 0;
@@ -33,25 +34,25 @@ public abstract class CLTPlanner {
         return none;
       }
       missing = Max(0, need[i] + forHigher - have[i]);
-      if missing > 0 && (i == 0 || missing > CLTPlanner.Cap() / rate) {
+      if missing > 0 && (i == 0 || rates[i] <= 0 || missing > CLTPlanner.Cap() / rates[i]) {
         return none;
       }
       made[i] = missing;
-      forHigher = missing * rate;
+      forHigher = missing * rates[i];
       i -= 1;
     }
     return made;
   }
 
   // The change to each tier's stock that carries out Made(): positive to give, negative to remove.
-  public static func Changes(made: array<Int32>, rate: Int32) -> array<Int32> {
+  public static func Changes(made: array<Int32>, rates: array<Int32>) -> array<Int32> {
     let changes: array<Int32>;
     let i: Int32 = 0;
     ArrayResize(changes, ArraySize(made));
     while i < ArraySize(made) {
       changes[i] = made[i];
       if i + 1 < ArraySize(made) {
-        changes[i] -= made[i + 1] * rate;
+        changes[i] -= made[i + 1] * rates[i + 1];
       }
       i += 1;
     }
@@ -59,24 +60,24 @@ public abstract class CLTPlanner {
   }
 
   // What each tier must supply in all: the recipe's own need, and what the tier above it is made from.
-  public static func Asked(made: array<Int32>, need: array<Int32>, rate: Int32) -> array<Int32> {
+  public static func Asked(made: array<Int32>, need: array<Int32>, rates: array<Int32>) -> array<Int32> {
     let asked: array<Int32>;
     let i: Int32 = 0;
     ArrayResize(asked, ArraySize(need));
     while i < ArraySize(need) {
       asked[i] = need[i];
       if i + 1 < ArraySize(made) {
-        asked[i] += made[i + 1] * rate;
+        asked[i] += made[i + 1] * rates[i + 1];
       }
       i += 1;
     }
     return asked;
   }
 
-  public static func MakesAnything(made: array<Int32>) -> Bool {
+  public static func HasAny(amounts: array<Int32>) -> Bool {
     let i: Int32 = 0;
-    while i < ArraySize(made) {
-      if made[i] > 0 {
+    while i < ArraySize(amounts) {
+      if amounts[i] > 0 {
         return true;
       }
       i += 1;
@@ -103,7 +104,7 @@ public abstract class CLTPlanner {
   }
 
   // The most crafts (up to limit) whose whole need can be covered. need is the cost of one craft.
-  public static func MaxBatch(have: array<Int32>, need: array<Int32>, rate: Int32, limit: Int32) -> Int32 {
+  public static func MaxBatch(have: array<Int32>, need: array<Int32>, rates: array<Int32>, limit: Int32) -> Int32 {
     let scaled: array<Int32>;
     let made: array<Int32>;
     let low: Int32 = 0;
@@ -118,7 +119,7 @@ public abstract class CLTPlanner {
         scaled[i] = CLTPlanner.Scale(need[i], middle);
         i += 1;
       }
-      made = CLTPlanner.Made(have, scaled, rate);
+      made = CLTPlanner.Made(have, scaled, rates);
       if ArraySize(made) > 0 {
         low = middle;
       } else {
@@ -130,11 +131,11 @@ public abstract class CLTPlanner {
 
   // What the ingredient row of one tier says; empty when the plan does not touch it. firstTier is the game's number for
   // the family's lowest tier. A tier with no row of its own is explained in the row that uses it.
-  public static func RowNote(made: array<Int32>, need: array<Int32>, rate: Int32, firstTier: Int32, row: Int32) -> String {
+  public static func RowNote(made: array<Int32>, need: array<Int32>, rates: array<Int32>, firstTier: Int32, row: Int32) -> String {
     let note: String = "";
     let i: Int32 = row - 1;
     if row + 1 < ArraySize(made) && made[row + 1] > 0 {
-      note = IntToString(made[row + 1] * rate) + " more go to Tier " + IntToString(firstTier + row + 1);
+      note = IntToString(made[row + 1] * rates[row + 1]) + " more go to Tier " + IntToString(firstTier + row + 1);
     }
     if made[row] == 0 {
       return note;
@@ -142,9 +143,9 @@ public abstract class CLTPlanner {
     if NotEquals(note, "") {
       note += "\n";
     }
-    note += IntToString(made[row]) + " made from " + IntToString(made[row] * rate) + " Tier " + IntToString(firstTier + i);
+    note += IntToString(made[row]) + " made from " + IntToString(made[row] * rates[row]) + " Tier " + IntToString(firstTier + i);
     while i > 0 && need[i] == 0 && made[i] > 0 {
-      note += " (" + IntToString(made[i]) + " of them from " + IntToString(made[i] * rate) + " Tier " + IntToString(firstTier + i - 1) + ")";
+      note += " (" + IntToString(made[i]) + " of them from " + IntToString(made[i] * rates[i]) + " Tier " + IntToString(firstTier + i - 1) + ")";
       i -= 1;
     }
     return note;

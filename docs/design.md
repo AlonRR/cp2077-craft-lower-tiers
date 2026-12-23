@@ -8,10 +8,18 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 | `Recipe.reds` | One recipe against the inventory: reads the stock, asks the planner, swaps the components. |
 | `Crafting.reds` | `HasIngredients`, `GetMaxCraftingAmount`, `CraftItem`, `UpgradeItem`. |
 | `Rows.reds` | The ingredient rows: `SetupData` and both panels' `SetupIngredients`. |
-| `Settings.reds` | The rate, 1 to 50, default 10. Mod Settings is optional: without it the rate is 10. |
+| `Settings.reds` | An optional rate of the player's own, 1 to 50; 0, the default, means the game's rate. Mod Settings is optional. |
 
 ## Decisions
 
+- **The rate is the game's (0.3.0; the user, 23 Dec 2026: "The mod should set it from what the game actually sets it to").**
+  The game has a crafting recipe for every component above the lowest of its family. In the 2.51 data files, base game and
+  Phantom Liberty alike, each costs exactly 5 of the tier below: 4 of 4 steps for item components, 2 of 2 for upgrade
+  components, 3 of 3 for quickhack components. The mod asks `GetItemCraftingCost` for it, step by step, so a perk's discount
+  and other mods' changes count. No recipe, or one that asks for something else: that tier is not made. The 10 used until
+  0.2.1 was Auto Component Upgrade's number, wrongly called the game's in its own comment.
+- **Tier 3 upgrade components stay the lowest of their family**, though the game can craft them from Tier 2 item components:
+  kinds are never mixed (the brief).
 - **Planned over the whole recipe, from the top tier down.** What a tier is missing is added, times the rate, to what the
   tier below must supply. A lower tier that the recipe needs itself is therefore never given away, and nothing is made
   beyond what is missing.
@@ -19,7 +27,7 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 - **Convert first, then let the game spend.** The mod swaps the components just before the game's own code removes the
   cost, so perks, experience and other mods' changes to the cost keep working.
 - **A refund keeps the made components.** Two perks can refund the cost by chance, inside the game's code. The lower
-  components are then still spent, and the player keeps the higher ones made from them: the same value at the set rate.
+  components are then still spent, and the player keeps the higher ones made from them: the same value at the rate used.
 - **Ammo needs `GetMaxCraftingAmount`.** The game returns 0 there when any ingredient is short, which blocks the craft. It
   also returns 0 when the stock is exactly the cost; with the mod that case gives 1, so such a craft works.
 

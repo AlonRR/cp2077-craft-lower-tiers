@@ -5,10 +5,10 @@ The text for the mod's Nexus Mods page. Nothing is published from here: the uplo
 ## Fields
 
 - **Name:** Craft from Lower Tiers
-- **Version:** 0.2.1
+- **Version:** 0.3.0
 - **Category:** Gameplay
 - **Game version:** 2.51
-- **Requirements:** redscript. Optional: Mod Settings, for changing the rate.
+- **Requirements:** redscript. Optional: Mod Settings, for choosing your own rate.
 - **Permissions:** MIT (D1 (a), 23 Dec 2026): changes, reuse, modpacks and collections allowed, with the notice kept.
 - **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers`, private until the user makes it public (A2, 23 Dec 2026).
 - **AI disclosure (Nexus asks for it):** "The code and this page's text were drafted with an LLM agent. The mod contains no
@@ -26,7 +26,7 @@ Short of a component tier? Craft and upgrade anyway: lower-tier components cover
 [size=4][b]What it does[/b][/size]
 [list]
 [*][b]Same screen, same button.[/b] An ingredient your lower tiers can cover turns green instead of red. The lower tiers it needs appear beside it as the game's own component tiles, joined by arrows. Hold the craft or upgrade button as usual.
-[*][b]The cost is in the tiles.[/b] Each tile shows what you have and what will be used, for example 60/50. A green number such as +5 is how many of that tier will be made.
+[*][b]The cost is in the tiles.[/b] Each tile shows what you have and what will be used, for example 112/75. A green number such as +15 is how many of that tier will be made.
 [*][b]Only what is missing.[/b] Your own components of the right tier are used first, and only the shortfall is made.
 [*][b]Several tiers deep.[/b] If Tier 4 is short too, Tier 3 can make the Tier 4 that makes the Tier 5.
 [*][b]No surprises.[/b] Components the recipe needs itself are never used up to make another tier. If the gap can't be covered, nothing is converted and the button stays blocked, as in the unmodded game.
@@ -34,7 +34,7 @@ Short of a component tier? Craft and upgrade anyway: lower-tier components cover
 [/list]
 
 [size=4][b]The rate[/b][/size]
-Ten components of one tier make one of the next. With Mod Settings installed you can change that to anything from 1 to 50.
+A missing component costs what it costs to craft in the game: five of the tier below in the unmodded game. The mod reads this from the game, so perks and mods that change that recipe count too. With Mod Settings installed you can choose your own rate instead, from 1 to 50.
 
 [size=4][b]What it doesn't do[/b][/size]
 [list]
@@ -46,7 +46,7 @@ Ten components of one tier make one of the next. With Mod Settings installed you
 [size=4][b]Requirements[/b][/size]
 [list]
 [*]redscript
-[*]Optional: Mod Settings, to change the rate
+[*]Optional: Mod Settings, to choose your own rate
 [/list]
 
 [size=4][b]Install and uninstall[/b][/size]
@@ -70,12 +70,12 @@ MIT licence. The code is on GitHub: [url=https://github.com/AlonRR/cp2077-craft-
 ## Images wanted
 
 From 0.2.1 in the game, cropped to the crafting screen: the tiles up close (the main image); a covered craft; a covered upgrade.
-The setting has no picture yet.
+The setting has no picture yet. These pictures show the old rate of 10: take new ones from 0.3.0.
 
 ## Before publishing
 
 - **Draft made 23 Dec 2026 (A3):** Nexus mod 42002, unpublished: https://www.nexusmods.com/cyberpunk2077/mods/42002. Saved:
-  the text above, version 0.2.1, three pictures, tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
+  the text as of 0.2.1 (it still gives the rate as 10), version 0.2.1, three pictures, tags Gameplay and Quality of Life, "AI-Generated" for content and media with a note, redscript
   and Mod Settings (noted as optional) as mod-level requirements, and MIT as a custom licence. Still empty, and needed before
   Nexus allows publishing: the file.
 - MIT asks for its notice to travel with copies: put `LICENSE` in the zip before the release.
