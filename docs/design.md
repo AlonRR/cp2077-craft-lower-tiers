@@ -110,7 +110,7 @@ last recipe's data, which no other crafting script reads.
 files, no framework. The page text is `docs/modio-page.md`.
 
 - **Dropped:** the setting for your own rate, as Mod Settings is a framework. The rate is always the game's own.
-- **Ported:** all 7 hooks (and two more, below), the planner, the tiles, "+number" and arrows. `RowNote` stays behind: no script calls it since 0.2.1.
+- **Ported:** all 7 hooks, the planner, the tiles, "+number" and arrows. `RowNote` stays behind: no script calls it since 0.2.1.
 - **Different on purpose:** the two added widgets are weak fields (the syntax refuses a strong one), so each gets its parent
   where it is made. In a wrapper the game's code is called by the method's own name, as there is no `wrappedMethod`.
 - **Checked:** `tests/test_modio.py` compares the ported planner with the `.reds` one on 1,500 cases, 300 of them near the Int32
@@ -119,12 +119,12 @@ files, no framework. The page text is `docs/modio-page.md`.
 - **In the game (2.51 on PC, 25 Dec 2026, commit b2bb037, reported by the port session):** it compiles against the retail base and
   loads, wrappers reach the game's own code, and crafts are paid for correctly. An upgrade was not: at 112 of tier 4 and 60 of
   75 of tier 5 it went through for the 60 alone, as the game removes what is there and does not check.
-- **Why:** likeliest the game never reaches the `UpgradeItem` wrapper of `CraftingSystem`. The cost and the stock were read right by
-  the same calls for the tiles in the same run, and `CraftItem` converts with the same code. The reason itself is not known. The
-  Nexus edition is not affected: its upgrade ended at the planned counts in the game (0.3.0, above).
-- **Fix:** `CLTPayUpgrade` converts at the screen's button, at the queued request and in `UpgradeItem`. Converting twice is the
-  same as once (tested). **It did not
-  work in the game** (c1863d0, 25 Dec 2026, port session): an upgrade at 72 of 75 tier 4 and 166 tier 3 ended at 0 and 166, where
-  0 and 151 were due; one paid with its own parts was right (90 to 50). So the cause above is not established. The counts fit
-  "never converted" and also "parts given, lower tier not removed". Branch `modio-diag` (867a78a, never to be merged) pays the
-  player a decimal digit per hook to tell which hooks run and where each stops.
+- **Why:** `this.GetGameInstance()` does not work in code a mod adds to `CraftingSystem`. The wrapper ran, but found no item, so no
+  cost, and converted nothing. The game's sources declare a global function of the same name and never call the method through
+  `this.`; that this is the reason is inferred. Reach the game through the owner, `owner.GetGame()`, as the crafts did.
+- **How it was found:** branch `modio-diag` (08a37d3, never to be merged) paid the player one decimal digit per hook. With the call
+  replaced, an upgrade at 60 of 75 tier 5 and 112 tier 4 ended at 0 and 37 as planned, and all three hooks tried were reached
+  (25 Dec 2026, port session). Money given through the old call never arrived either, by `GiveMoney` or by `GiveItem`.
+- **Not the fix:** converting at the screen's button and the request as well (c1863d0) kept the bad call and failed the same way.
+  Both extra hooks are gone again. The Nexus edition was not affected: its upgrade ended at the planned counts (0.3.0, above).
+- The ammo limit used the same call; changed with it, not yet seen in the game.

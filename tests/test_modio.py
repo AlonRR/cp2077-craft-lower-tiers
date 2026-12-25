@@ -110,19 +110,6 @@ def hooks(text):
     return sorted(re.findall(r"@wrapMethod\(\s*(\w+)\s*\)\n[^\n(]*?(\w+)\(", text))
 
 
-# In the game (25 Dec 2026) the UpgradeItem wrapper of CraftingSystem alone left the lower tiers unspent, so the edition
-# also converts on the screen's button and on the request.
-UPGRADE_HOOKS = [("CraftingSystem", "OnUpgradeItemRequest"), ("UpgradingScreenController", "UpgradeItem")]
-
-
-def test_every_step_of_an_upgrade_converts_before_the_games_own_code(code):
-    steps = re.findall(r"^@wrapMethod\( (\w+) \)\nfunction (UpgradeItem|OnUpgradeItemRequest)\([^\n]*\n\{\n(.*?)\n\}", code, re.M | re.S)
-    assert sorted(s[:2] for s in steps) == sorted(UPGRADE_HOOKS + [("CraftingSystem", "UpgradeItem")])
-    for _, name, body in steps:
-        assert body.count("CLTPayUpgrade( ") == 1
-        assert body.index("CLTPayUpgrade( ") < body.index(f"\t{name}( ")
-
-
 # In the game (25 Dec 2026) the calls seen through this.GetGameInstance() did nothing, while those through the owner worked. The
 # game also has a global function of that name.
 def test_the_game_is_reached_through_the_owner(code):
@@ -132,9 +119,9 @@ def test_the_game_is_reached_through_the_owner(code):
 
 def test_every_hook_is_ported_and_calls_the_games_own_code_once(code, nexus):
     assert len(hooks(nexus)) == 7
-    assert hooks(code) == sorted(hooks(nexus) + UPGRADE_HOOKS)
+    assert hooks(code) == hooks(nexus)
     bodies = re.findall(r"^@wrapMethod\( \w+ \)\n(?:const )?function (\w+)\([^\n]*\n\{\n(.*?)\n\}", code, re.M | re.S)
-    assert len(bodies) == 9
+    assert len(bodies) == 7
     for name, body in bodies:
         assert len(re.findall(rf"(?<![.\w]){name}\(", body)) == 1, name
 
@@ -164,7 +151,7 @@ def answers(p, have, need, rates, limit):
 
 
 def test_converting_twice_is_the_same_as_once(planners):
-    # Every step of an upgrade converts, so a later step must find nothing left to make.
+    # Parts already made are in stock, so planning the same cost again must make nothing more.
     ported, _ = planners
     pick = random.Random(75)
     cases = [([0, 0, 0, 112, 60], [0, 0, 0, 0, 75], [0, 5, 5, 5, 5])]  # the upgrade of the 25 Dec 2026 game run

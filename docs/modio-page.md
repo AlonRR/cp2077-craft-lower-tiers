@@ -52,6 +52,6 @@ The mod's code and this text were drafted with the help of an LLM agent.
 ## Notes
 
 - The cover image must not be AI-generated (mod.io rules for this game, as the port session reported them on 25 Dec 2026). A screenshot from the game will do.
-- Against the Nexus edition (0.3.0) only the setting for your own rate is missing: it needs Mod Settings, which mod.io's edition can't use. The rate is always the game's own. All 7 hooks are ported, and two more make sure an upgrade is paid for.
+- Against the Nexus edition (0.3.0) only the setting for your own rate is missing: it needs Mod Settings, which mod.io's edition can't use. The rate is always the game's own. All 7 hooks are ported.
 - Don't claim a platform was tested before it was. So far it has been played on PC only.
 - The refund line comes from reading the game's code; no refund has been seen in a test yet.
