@@ -127,4 +127,8 @@ files, no framework. The page text is `docs/modio-page.md`.
   (25 Dec 2026, port session). Money given through the old call never arrived either, by `GiveMoney` or by `GiveItem`.
 - **Not the fix:** converting at the screen's button and the request as well (c1863d0) kept the bad call and failed the same way.
   Both extra hooks are gone again. The Nexus edition was not affected: its upgrade ended at the planned counts (0.3.0, above).
-- The ammo limit used the same call; changed with it, not yet seen in the game.
+- **1.0.0 in the game (f65ccc0, 2.51 on PC, 25 Dec 2026, port session's modio-ctl-15): five of five checks right.**
+  - An upgrade through three tiers: 124, 166, 37 (tiers 2 to 4) for 75 of tier 4 ended at 4, 0, 0. One from its own parts: 87 to 12.
+  - A craft short of 26 of 30: 233 and 4 ended at 103 and 0. Crafts from their own parts were right too.
+  - Ammo, whose limit used the same bad call: at 631 rounds 4 crafts were offered though the parts allowed 120; then it was blocked.
+  - Not seen: a perk's refund, and any platform other than PC.
