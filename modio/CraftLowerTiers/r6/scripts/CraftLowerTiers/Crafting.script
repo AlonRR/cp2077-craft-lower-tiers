@@ -28,7 +28,7 @@ const function GetMaxCraftingAmount( itemData : weak< gameItemData > ) : Int32
 	limit = 10000000;
 	if( TweakDBInterface.GetItemRecord( id ).TagsContains( 'Ammo' ) )
 	{
-		room = ( ( Int32 )( itemData.GetStatValueByType( gamedataStatType.Quantity ) ) ) - GameInstance.GetTransactionSystem( this.GetGameInstance() ).GetItemQuantity( owner, itemData.GetID() );
+		room = ( ( Int32 )( itemData.GetStatValueByType( gamedataStatType.Quantity ) ) ) - GameInstance.GetTransactionSystem( owner.GetGame() ).GetItemQuantity( owner, itemData.GetID() );
 		limit = Max( 0, room / CraftingSystem.GetAmmoBulletAmount( id ) );
 	}
 	return Max( vanilla, CLTRecipe.Plan( owner, cost, 1 ).MaxBatch( limit ) );
@@ -51,7 +51,7 @@ public function CLTPayUpgrade( owner : weak< GameObject >, itemID : ItemID )
 {
 	var item : weak< gameItemData >;
 	var cost : array< IngredientData >;
-	item = GameInstance.GetTransactionSystem( this.GetGameInstance() ).GetItemData( owner, itemID );
+	item = GameInstance.GetTransactionSystem( owner.GetGame() ).GetItemData( owner, itemID );
 	cost = this.GetItemFinalUpgradeCost( item );
 	CLTRecipe.Plan( owner, cost, 1 ).Convert();
 }

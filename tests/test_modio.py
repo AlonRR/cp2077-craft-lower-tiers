@@ -123,6 +123,13 @@ def test_every_step_of_an_upgrade_converts_before_the_games_own_code(code):
         assert body.index("CLTPayUpgrade( ") < body.index(f"\t{name}( ")
 
 
+# In the game (25 Dec 2026) the calls seen through this.GetGameInstance() did nothing, while those through the owner worked. The
+# game also has a global function of that name.
+def test_the_game_is_reached_through_the_owner(code):
+    assert code.count(".GetGame()") >= 5
+    assert "GetGameInstance" not in code
+
+
 def test_every_hook_is_ported_and_calls_the_games_own_code_once(code, nexus):
     assert len(hooks(nexus)) == 7
     assert hooks(code) == sorted(hooks(nexus) + UPGRADE_HOOKS)
