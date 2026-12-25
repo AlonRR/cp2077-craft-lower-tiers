@@ -110,11 +110,17 @@ last recipe's data, which no other crafting script reads.
 files, no framework. The page text is `docs/modio-page.md`.
 
 - **Dropped:** the setting for your own rate, as Mod Settings is a framework. The rate is always the game's own.
-- **Ported:** all 7 hooks, the planner, the tiles, "+number" and arrows. `RowNote` stays behind: no script calls it since 0.2.1.
+- **Ported:** all 7 hooks (and two more, below), the planner, the tiles, "+number" and arrows. `RowNote` stays behind: no script calls it since 0.2.1.
 - **Different on purpose:** the two added widgets are weak fields (the syntax refuses a strong one), so each gets its parent
   where it is made. In a wrapper the game's code is called by the method's own name, as there is no `wrappedMethod`.
 - **Checked:** `tests/test_modio.py` compares the ported planner with the `.reds` one on 1,500 cases, 300 of them near the Int32
   limit. The edition compiles with REDmod's compiler (v1.2.2) against a base built from the game's shipped script sources; a
   copy with one unknown field fails.
-- **Not known yet:** whether it compiles against the retail base (which may refuse calls a shipped-source base accepts), and
-  whether in the game a wrapper reaches the original instead of calling itself. Only a load test can show the second.
+- **In the game (2.51 on PC, 25 Dec 2026, commit b2bb037, reported by the port session):** it compiles against the retail base and
+  loads, wrappers reach the game's own code, and crafts are paid for correctly. An upgrade was not: at 112 of tier 4 and 60 of
+  75 of tier 5 it went through for the 60 alone, as the game removes what is there and does not check.
+- **Why:** likeliest the game never reaches the `UpgradeItem` wrapper of `CraftingSystem`. The cost and the stock were read right by
+  the same calls for the tiles in the same run, and `CraftItem` converts with the same code. The reason itself is not known. The
+  Nexus edition is not affected: its upgrade ended at the planned counts in the game (0.3.0, above).
+- **Fix:** `CLTPayUpgrade` converts at the screen's button, at the queued request and in `UpgradeItem`. Converting twice is the
+  same as once (tested). Not yet seen in the game.

@@ -110,10 +110,24 @@ def hooks(text):
     return sorted(re.findall(r"@wrapMethod\(\s*(\w+)\s*\)\n[^\n(]*?(\w+)\(", text))
 
 
+# In the game (25 Dec 2026) the UpgradeItem wrapper of CraftingSystem alone left the lower tiers unspent, so the edition
+# also converts on the screen's button and on the request.
+UPGRADE_HOOKS = [("CraftingSystem", "OnUpgradeItemRequest"), ("UpgradingScreenController", "UpgradeItem")]
+
+
+def test_every_step_of_an_upgrade_converts_before_the_games_own_code(code):
+    steps = re.findall(r"^@wrapMethod\( (\w+) \)\nfunction (UpgradeItem|OnUpgradeItemRequest)\([^\n]*\n\{\n(.*?)\n\}", code, re.M | re.S)
+    assert sorted(s[:2] for s in steps) == sorted(UPGRADE_HOOKS + [("CraftingSystem", "UpgradeItem")])
+    for _, name, body in steps:
+        assert body.count("CLTPayUpgrade( ") == 1
+        assert body.index("CLTPayUpgrade( ") < body.index(f"\t{name}( ")
+
+
 def test_every_hook_is_ported_and_calls_the_games_own_code_once(code, nexus):
-    assert hooks(code) == hooks(nexus) and len(hooks(code)) == 7
+    assert len(hooks(nexus)) == 7
+    assert hooks(code) == sorted(hooks(nexus) + UPGRADE_HOOKS)
     bodies = re.findall(r"^@wrapMethod\( \w+ \)\n(?:const )?function (\w+)\([^\n]*\n\{\n(.*?)\n\}", code, re.M | re.S)
-    assert len(bodies) == 7
+    assert len(bodies) == 9
     for name, body in bodies:
         assert len(re.findall(rf"(?<![.\w]){name}\(", body)) == 1, name
 
@@ -140,6 +154,29 @@ def answers(p, have, need, rates, limit):
     asked = p.Asked(made, need, rates) if made else []
     return [made, p.Changes(made, rates) if made else [], asked, p.HasAny(made), p.Shown(asked, True), p.Shown(asked, False),
             p.MaxBatch(have, need, rates, limit), p.Scale(need[0], limit), p.Cap()]
+
+
+def test_converting_twice_is_the_same_as_once(planners):
+    # Every step of an upgrade converts, so a later step must find nothing left to make.
+    ported, _ = planners
+    pick = random.Random(75)
+    cases = [([0, 0, 0, 112, 60], [0, 0, 0, 0, 75], [0, 5, 5, 5, 5])]  # the upgrade of the 25 Dec 2026 game run
+    for _ in range(1000):
+        tiers = pick.randint(2, 5)
+        lower = tiers - 1
+        cases.append(([pick.randint(0, 200) for _ in range(lower)] + [pick.randint(0, 3)],
+                      [pick.choice([0, 0, 1]) * pick.randint(1, 20) for _ in range(lower)] + [pick.randint(1, 20)],
+                      [0] + [pick.randint(1, 6) for _ in range(lower)]))
+    converted = 0
+    for have, need, rates in cases:
+        made = ported.Made(have, need, rates)
+        if made:
+            after = [h + c for h, c in zip(have, ported.Changes(made, rates), strict=True)]
+            assert ported.Made(after, need, rates) == [0] * len(need), (have, need, rates)
+            converted += any(made)
+        if have == cases[0][0]:
+            assert after == [0, 0, 0, 37, 75]
+    assert converted > 200, "too few cases convert anything"
 
 
 def test_the_ported_planner_gives_the_same_answers(planners):

@@ -44,13 +44,35 @@ function CraftItem( target : weak< GameObject >, itemRecord : Item_Record, amoun
 	return CraftItem( target, itemRecord, amount, ammoBulletAmount );
 }
 
-@wrapMethod( CraftingSystem )
-function UpgradeItem( owner : weak< GameObject >, itemID : ItemID )
+// Makes the parts an upgrade is short of. Once they are there a second call changes nothing, so every step of an upgrade
+// calls it: the screen's button, the request it queues, and the upgrade itself. In the game the last alone was not enough.
+@addMethod( CraftingSystem )
+public function CLTPayUpgrade( owner : weak< GameObject >, itemID : ItemID )
 {
 	var item : weak< gameItemData >;
 	var cost : array< IngredientData >;
 	item = GameInstance.GetTransactionSystem( this.GetGameInstance() ).GetItemData( owner, itemID );
 	cost = this.GetItemFinalUpgradeCost( item );
 	CLTRecipe.Plan( owner, cost, 1 ).Convert();
+}
+
+@wrapMethod( UpgradingScreenController )
+function UpgradeItem( const selectedItemData : ref< InventoryItemData > )
+{
+	this.m_craftingSystem.CLTPayUpgrade( this.m_craftingGameController.GetPlayer(), selectedItemData.ID );
+	UpgradeItem( selectedItemData );
+}
+
+@wrapMethod( CraftingSystem )
+function OnUpgradeItemRequest( request : UpgradeItemRequest )
+{
+	this.CLTPayUpgrade( request.owner, request.itemID );
+	OnUpgradeItemRequest( request );
+}
+
+@wrapMethod( CraftingSystem )
+function UpgradeItem( owner : weak< GameObject >, itemID : ItemID )
+{
+	this.CLTPayUpgrade( owner, itemID );
 	UpgradeItem( owner, itemID );
 }
