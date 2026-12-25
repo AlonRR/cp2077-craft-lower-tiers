@@ -7,7 +7,7 @@ The text for the mod's Nexus Mods page. Publishing was approved on 23 Dec 2026 (
 - **Name:** Craft from Lower Tiers
 - **Version:** 0.3.0
 - **Category:** Gameplay
-- **Game version:** 2.51
+- **Game version:** 2.50 and 2.51
 - **Requirements:** redscript. Optional: Mod Settings, for choosing your own rate.
 - **Permissions:** MIT (D1 (a), 23 Dec 2026): changes, reuse, modpacks and collections allowed, with the notice kept.
 - **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers`, public (A8, 23 Dec 2026).
@@ -54,7 +54,7 @@ Use a mod manager, or extract the zip into the game folder. To uninstall, remove
 
 [size=4][b]Compatibility[/b][/size]
 [list]
-[*]Built and tested on game version 2.51.
+[*]Compatible with game versions 2.50 and 2.51.
 [*][b]Auto Component Upgrade[/b] can be used alongside. In testing it changed nothing while the crafting screen was open.
 [*]Every hook calls the game's own code, so mods that change recipe costs should keep working.
 [*]If a perk refunds a craft, the lower-tier components are still spent, and you keep the higher-tier ones made from them.
@@ -74,6 +74,7 @@ The setting has no picture yet.
 
 ## Published
 
+- **25 Dec 2026 (A13):** the compatibility line now says 2.50 and 2.51.
 - **0.3.0 has been live since 23 Dec 2026, 21:30** (A9), after a clean virus scan and with the GitHub repository public (A8).
   Mod Rewards is not opted in.
 - **Draft made 23 Dec 2026 (A3):** Nexus mod 42002, unpublished: https://www.nexusmods.com/cyberpunk2077/mods/42002. Saved:

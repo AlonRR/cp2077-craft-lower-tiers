@@ -1,6 +1,6 @@
 # Craft from Lower Tiers
 
-A mod for Cyberpunk 2077 (PC, game version 2.51). Short of a component tier for a craft or an upgrade? If your lower-tier
+A mod for Cyberpunk 2077 (PC, game versions 2.50 and 2.51). Short of a component tier for a craft or an upgrade? If your lower-tier
 components can make up the difference, the craft goes ahead and uses them.
 
 - **Same screen, same button.** An ingredient your lower tiers can cover turns green instead of red. The lower tiers it
