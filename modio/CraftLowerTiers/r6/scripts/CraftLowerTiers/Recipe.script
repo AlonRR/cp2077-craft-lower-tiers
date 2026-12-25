@@ -1,0 +1,319 @@
+// One component family: its stock, what the recipe needs of it, and the plan.
+class CLTFamily
+{
+	public var ids : array< TweakDBID >;
+	public var have : array< Int32 >;
+	public var need : array< Int32 >;
+	public var base : array< Int32 >;	// need, before any perk's discount
+	public var total : array< Int32 >;	// need, for the planned number of crafts
+	public var made : array< Int32 >;
+	public var rates : array< Int32 >;	// rates[ i ]: how many of tier i - 1 make one of tier i
+
+	// The next tier up.
+	public function Add( id : TweakDBID )
+	{
+		ids.PushBack( id );
+		have.PushBack( 0 );
+		need.PushBack( 0 );
+		base.PushBack( 0 );
+	}
+}
+
+// One ingredient tile: what the game shows in it, and what the plan adds.
+class CLTTile
+{
+	public var data : IngredientData;
+	public var gain : Int32;	// how many the plan makes
+	public var feedsNext : Bool;	// the tier above is made from it
+}
+
+// A whole recipe against the player's inventory. Planned over all its ingredients at once and all or nothing: when any
+// ingredient cannot be covered, nothing is converted.
+class CLTRecipe
+{
+	private var m_owner : weak< GameObject >;
+	private var m_families : array< CLTFamily >;
+	private var m_others : array< IngredientData >;	// weapons, clothing and anything else no family covers
+	private var m_covered : Bool;
+	private var m_amount : Int32;
+
+	// amount: how many crafts to plan for.
+	public static function Plan( owner : weak< GameObject >, const cost : ref< array< IngredientData > >, amount : Int32 ) : CLTRecipe
+	{
+		var recipe : CLTRecipe;
+		recipe = new CLTRecipe;
+		recipe.Init( owner, cost, amount );
+		return recipe;
+	}
+
+	private function Init( owner : weak< GameObject >, const cost : ref< array< IngredientData > >, amount : Int32 )
+	{
+		m_owner = owner;
+		m_amount = amount;
+		AddFamilies();
+		Read( cost );
+		ReadStockAndRates();
+		Solve( amount );
+	}
+
+	public function IsCovered() : Bool
+	{
+		return m_covered;
+	}
+
+	private function AddFamilies()
+	{
+		var family : CLTFamily;
+		family = new CLTFamily;
+		family.Add( T"Items.CommonMaterial1" );
+		family.Add( T"Items.UncommonMaterial1" );
+		family.Add( T"Items.RareMaterial1" );
+		family.Add( T"Items.EpicMaterial1" );
+		family.Add( T"Items.LegendaryMaterial1" );
+		m_families.PushBack( family );
+		family = new CLTFamily;
+		family.Add( T"Items.RareMaterial2" );
+		family.Add( T"Items.EpicMaterial2" );
+		family.Add( T"Items.LegendaryMaterial2" );
+		m_families.PushBack( family );
+		family = new CLTFamily;
+		family.Add( T"Items.QuickHackUncommonMaterial1" );
+		family.Add( T"Items.QuickHackRareMaterial1" );
+		family.Add( T"Items.QuickHackEpicMaterial1" );
+		family.Add( T"Items.QuickHackLegendaryMaterial1" );
+		m_families.PushBack( family );
+	}
+
+	private function Stock( id : TweakDBID ) : Int32
+	{
+		return GameInstance.GetTransactionSystem( m_owner.GetGame() ).GetItemQuantityWithDuplicates( m_owner, ItemID.CreateQuery( id ) );
+	}
+
+	private function Read( const cost : ref< array< IngredientData > > )
+	{
+		var family : CLTFamily;
+		var tier : Int32;
+		var i : Int32;
+		for( i = 0; i < cost.Size(); i += 1 )
+		{
+			if( Find( cost[ i ].id.GetID(), family, tier ) )
+			{
+				family.need[ tier ] += cost[ i ].quantity;
+				family.base[ tier ] += cost[ i ].baseQuantity;
+			}
+			else
+			{
+				m_others.PushBack( cost[ i ] );
+			}
+		}
+	}
+
+	// Families the recipe does not use are dropped: the game asks about every recipe in the list, so each lookup counts.
+	private function ReadStockAndRates()
+	{
+		var used : array< CLTFamily >;
+		var family : CLTFamily;
+		var f : Int32;
+		var i : Int32;
+		for( f = 0; f < m_families.Size(); f += 1 )
+		{
+			family = m_families[ f ];
+			if( CLTPlanner.HasAny( family.need ) )
+			{
+				used.PushBack( family );
+				family.rates.Resize( family.ids.Size() );
+				for( i = 0; i < family.ids.Size(); i += 1 )
+				{
+					family.have[ i ] = Stock( family.ids[ i ] );
+					if( i > 0 )
+					{
+						family.rates[ i ] = GameRate( family.ids[ i ], family.ids[ i - 1 ] );
+					}
+				}
+			}
+		}
+		m_families = used;
+	}
+
+	// What the game's own recipe for this component costs in the tier below, after the player's perks. 0 without such a
+	// recipe, and then the mod does not make that component either.
+	private function GameRate( id : TweakDBID, lower : TweakDBID ) : Int32
+	{
+		var cost : array< IngredientData >;
+		var record : weak< Item_Record >;
+		record = TweakDBInterface.GetItemRecord( id );
+		if( !( record ) || !( record.CraftingData() ) )
+		{
+			return 0;
+		}
+		cost = CraftingSystem.GetInstance( m_owner.GetGame() ).GetItemCraftingCost( record );
+		if( cost.Size() != 1 || cost[ 0 ].id.GetID() != lower )
+		{
+			return 0;
+		}
+		return cost[ 0 ].quantity;
+	}
+
+	private function Find( id : TweakDBID, out family : CLTFamily, out tier : Int32 ) : Bool
+	{
+		var i : Int32;
+		for( i = 0; i < m_families.Size(); i += 1 )
+		{
+			tier = m_families[ i ].ids.FindFirst( id );
+			if( tier >= 0 )
+			{
+				family = m_families[ i ];
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private function Solve( amount : Int32 )
+	{
+		var family : CLTFamily;
+		var scaled : array< Int32 >;
+		var f : Int32;
+		var i : Int32;
+		m_covered = true;
+		for( i = 0; i < m_others.Size(); i += 1 )
+		{
+			if( Stock( m_others[ i ].id.GetID() ) < CLTPlanner.Scale( m_others[ i ].quantity, amount ) )
+			{
+				m_covered = false;
+			}
+		}
+		for( f = 0; f < m_families.Size(); f += 1 )
+		{
+			family = m_families[ f ];
+			scaled.Clear();
+			for( i = 0; i < family.need.Size(); i += 1 )
+			{
+				scaled.PushBack( CLTPlanner.Scale( family.need[ i ], amount ) );
+			}
+			family.total = scaled;
+			family.made = CLTPlanner.Made( family.have, scaled, family.rates );
+			if( family.made.Size() == 0 )
+			{
+				m_covered = false;
+			}
+		}
+	}
+
+	// The most crafts that can be covered, up to limit.
+	public function MaxBatch( limit : Int32 ) : Int32
+	{
+		var result : Int32;
+		var i : Int32;
+		result = limit;
+		for( i = 0; i < m_others.Size(); i += 1 )
+		{
+			if( m_others[ i ].quantity > 0 )
+			{
+				result = Min( result, Stock( m_others[ i ].id.GetID() ) / m_others[ i ].quantity );
+			}
+		}
+		for( i = 0; i < m_families.Size(); i += 1 )
+		{
+			result = CLTPlanner.MaxBatch( m_families[ i ].have, m_families[ i ].need, m_families[ i ].rates, result );
+		}
+		return result;
+	}
+
+	// Swap the components in the inventory. Afterwards it holds what the recipe needs, and the game's own code spends that.
+	public function Convert()
+	{
+		var inventory : TransactionSystem;
+		var family : CLTFamily;
+		var changes : array< Int32 >;
+		var f : Int32;
+		var i : Int32;
+		if( !( m_covered ) )
+		{
+			return;
+		}
+		inventory = GameInstance.GetTransactionSystem( m_owner.GetGame() );
+		for( f = 0; f < m_families.Size(); f += 1 )
+		{
+			family = m_families[ f ];
+			changes = CLTPlanner.Changes( family.made, family.rates );
+			for( i = 0; i < changes.Size(); i += 1 )
+			{
+				if( changes[ i ] < 0 )
+				{
+					inventory.RemoveItemByTDBID( m_owner, family.ids[ i ], 0 - changes[ i ], true );
+				}
+				if( changes[ i ] > 0 )
+				{
+					inventory.GiveItemByTDBID( m_owner, family.ids[ i ], changes[ i ] );
+				}
+			}
+		}
+	}
+
+	// The whole cost as ingredient tiles: every component the plan asks for, tier by tier, then the rest of the recipe.
+	// Quantities are for all the planned crafts. Empty when nothing has to be made.
+	public function Tiles( rising : Bool ) : array< CLTTile >
+	{
+		var tiles : array< CLTTile >;
+		var family : CLTFamily;
+		var asked : array< Int32 >;
+		var shown : array< Int32 >;
+		var makes : Bool;
+		var f : Int32;
+		var i : Int32;
+		makes = false;
+		if( !( m_covered ) )
+		{
+			return tiles;
+		}
+		for( f = 0; f < m_families.Size(); f += 1 )
+		{
+			family = m_families[ f ];
+			makes = makes || CLTPlanner.HasAny( family.made );
+			asked = CLTPlanner.Asked( family.made, family.total, family.rates );
+			shown = CLTPlanner.Shown( asked, rising );
+			for( i = 0; i < shown.Size(); i += 1 )
+			{
+				tiles.PushBack( Tile( family, shown[ i ], asked[ shown[ i ] ] ) );
+			}
+		}
+		for( i = 0; i < m_others.Size(); i += 1 )
+		{
+			tiles.PushBack( OtherTile( m_others[ i ] ) );
+		}
+		if( !( makes ) )
+		{
+			tiles.Clear();
+		}
+		return tiles;
+	}
+
+	private function Tile( family : CLTFamily, tier : Int32, asked : Int32 ) : CLTTile
+	{
+		var tile : CLTTile;
+		tile = new CLTTile;
+		tile.data.id = TweakDBInterface.GetItemRecord( family.ids[ tier ] );
+		tile.data.quantity = asked;
+		tile.data.baseQuantity = asked;
+		if( asked == family.total[ tier ] )
+		{
+			// Only the recipe asks for it, so its hover text can still show a perk's discount.
+			tile.data.baseQuantity = CLTPlanner.Scale( family.base[ tier ], m_amount );
+		}
+		tile.data.inventoryQuantity = family.have[ tier ];
+		tile.gain = family.made[ tier ];
+		tile.feedsNext = tier + 1 < family.made.Size() && family.made[ tier + 1 ] > 0;
+		return tile;
+	}
+
+	private function OtherTile( other : IngredientData ) : CLTTile
+	{
+		var tile : CLTTile;
+		tile = new CLTTile;
+		tile.data = other;
+		tile.data.quantity = CLTPlanner.Scale( other.quantity, m_amount );
+		tile.data.baseQuantity = CLTPlanner.Scale( other.baseQuantity, m_amount );
+		return tile;
+	}
+}

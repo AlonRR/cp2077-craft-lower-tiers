@@ -1,0 +1,56 @@
+// The checks and the spending. The game's own code still does both; this only widens the check and tops up the inventory
+// just before the game removes the cost. In a wrapper, the method's own name calls the game's code.
+
+@wrapMethod( CraftingSystem )
+const function HasIngredients( const required : ref< array< IngredientData > > ) : Bool
+{
+	if( HasIngredients( required ) )
+	{
+		return true;
+	}
+	return CLTRecipe.Plan( this.m_playerCraftBook.GetOwner(), required, 1 ).IsCovered();
+}
+
+// The game returns 0 here as soon as one ingredient is short, which also blocks ammo; so its ammo limit is worked out again.
+@wrapMethod( CraftingSystem )
+const function GetMaxCraftingAmount( itemData : weak< gameItemData > ) : Int32
+{
+	var vanilla : Int32;
+	var owner : weak< GameObject >;
+	var id : TweakDBID;
+	var cost : array< IngredientData >;
+	var limit : Int32;
+	var room : Int32;
+	vanilla = GetMaxCraftingAmount( itemData );
+	owner = this.m_playerCraftBook.GetOwner();
+	id = ItemID.GetTDBID( itemData.GetID() );
+	cost = this.GetItemCraftingCost( itemData );
+	limit = 10000000;
+	if( TweakDBInterface.GetItemRecord( id ).TagsContains( 'Ammo' ) )
+	{
+		room = ( ( Int32 )( itemData.GetStatValueByType( gamedataStatType.Quantity ) ) ) - GameInstance.GetTransactionSystem( this.GetGameInstance() ).GetItemQuantity( owner, itemData.GetID() );
+		limit = Max( 0, room / CraftingSystem.GetAmmoBulletAmount( id ) );
+	}
+	return Max( vanilla, CLTRecipe.Plan( owner, cost, 1 ).MaxBatch( limit ) );
+}
+
+// A perk can refund the cost by chance inside the game's code. The refunded components stay in the tier they were made into.
+@wrapMethod( CraftingSystem )
+function CraftItem( target : weak< GameObject >, itemRecord : Item_Record, amount : Int32, optional ammoBulletAmount : Int32 ) : weak< gameItemData >
+{
+	var cost : array< IngredientData >;
+	cost = this.GetItemCraftingCost( itemRecord );
+	CLTRecipe.Plan( target, cost, amount ).Convert();
+	return CraftItem( target, itemRecord, amount, ammoBulletAmount );
+}
+
+@wrapMethod( CraftingSystem )
+function UpgradeItem( owner : weak< GameObject >, itemID : ItemID )
+{
+	var item : weak< gameItemData >;
+	var cost : array< IngredientData >;
+	item = GameInstance.GetTransactionSystem( this.GetGameInstance() ).GetItemData( owner, itemID );
+	cost = this.GetItemFinalUpgradeCost( item );
+	CLTRecipe.Plan( owner, cost, 1 ).Convert();
+	UpgradeItem( owner, itemID );
+}

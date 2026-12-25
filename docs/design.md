@@ -103,3 +103,18 @@ last recipe's data, which no other crafting script reads.
 - The hover text of a lower tier's tile, and four or five tiles in a row on CRAFTING, wider than the button (0.2.1).
 - Whether a note through three or more tiers reads well; two tiers take three lines.
 - Whether giving the made components shows a loot message: none was visible about 1 s after a craft, in one picture.
+
+## The mod.io edition (1.0.0, 25 Dec 2026)
+
+`modio/CraftLowerTiers/` is the same mod in the game's own `.script` syntax, for mod.io's cross-platform mods: only `.script`
+files, no framework. The page text is `docs/modio-page.md`.
+
+- **Dropped:** the setting for your own rate, as Mod Settings is a framework. The rate is always the game's own.
+- **Ported:** all 7 hooks, the planner, the tiles, "+number" and arrows. `RowNote` stays behind: no script calls it since 0.2.1.
+- **Different on purpose:** the two added widgets are weak fields (the syntax refuses a strong one), so each gets its parent
+  where it is made. In a wrapper the game's code is called by the method's own name, as there is no `wrappedMethod`.
+- **Checked:** `tests/test_modio.py` compares the ported planner with the `.reds` one on 1,500 cases, 300 of them near the Int32
+  limit. The edition compiles with REDmod's compiler (v1.2.2) against a base built from the game's shipped script sources; a
+  copy with one unknown field fails.
+- **Not known yet:** whether it compiles against the retail base (which may refuse calls a shipped-source base accepts), and
+  whether in the game a wrapper reaches the original instead of calling itself. Only a load test can show the second.

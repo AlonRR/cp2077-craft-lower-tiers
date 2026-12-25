@@ -1,0 +1,165 @@
+// Craft from Lower Tiers, cross-platform edition. MIT licence. Source: github.com/AlonRR/cp2077-craft-lower-tiers
+//
+// The conversion maths, with no game access. The tests run this very file under Python (tests/script_subset.py) against the
+// Nexus edition's planner, so keep to the subset they accept. Every array holds one component family, lowest tier first.
+// rates[ i ] is how many of tier i - 1 make one of tier i, or 0 when nothing does.
+
+class CLTPlanner
+{
+	// Largest amount the plan works with. Below half of Int32's range, so a sum of two amounts cannot overflow.
+	public static function Cap() : Int32
+	{
+		return 1000000000;
+	}
+
+	// quantity * times, or more than Cap() (which no plan covers) when that would overflow.
+	public static function Scale( quantity : Int32, times : Int32 ) : Int32
+	{
+		if( quantity > 0 && times > CLTPlanner.Cap() / quantity )
+		{
+			return CLTPlanner.Cap() + 1;
+		}
+		return quantity * times;
+	}
+
+	// How many of each tier must be made from the tier below it. Empty when the need cannot be covered.
+	// From the top tier down: what is missing there is added, at the rate, to what is needed from the next tier down. So a
+	// lower tier the recipe itself needs is never given away.
+	public static function Made( have : array< Int32 >, need : array< Int32 >, rates : array< Int32 > ) : array< Int32 >
+	{
+		var made : array< Int32 >;
+		var none : array< Int32 >;
+		var forHigher : Int32;
+		var missing : Int32;
+		var i : Int32;
+		forHigher = 0;
+		i = need.Size() - 1;
+		made.Resize( need.Size() );
+		while( i >= 0 )
+		{
+			if( need[i] > CLTPlanner.Cap() )
+			{
+				return none;
+			}
+			missing = Max( 0, need[i] + forHigher - have[i] );
+			if( missing > 0 && (i == 0 || rates[i] <= 0 || missing > CLTPlanner.Cap() / rates[i]) )
+			{
+				return none;
+			}
+			made[i] = missing;
+			forHigher = missing * rates[i];
+			i -= 1;
+		}
+		return made;
+	}
+
+	// The change to each tier's stock that carries out Made(): positive to give, negative to remove.
+	public static function Changes( made : array< Int32 >, rates : array< Int32 > ) : array< Int32 >
+	{
+		var changes : array< Int32 >;
+		var i : Int32;
+		i = 0;
+		changes.Resize( made.Size() );
+		while( i < made.Size() )
+		{
+			changes[i] = made[i];
+			if( i + 1 < made.Size() )
+			{
+				changes[i] -= made[i + 1] * rates[i + 1];
+			}
+			i += 1;
+		}
+		return changes;
+	}
+
+	// What each tier must supply in all: the recipe's own need, and what the tier above it is made from.
+	public static function Asked( made : array< Int32 >, need : array< Int32 >, rates : array< Int32 > ) : array< Int32 >
+	{
+		var asked : array< Int32 >;
+		var i : Int32;
+		i = 0;
+		asked.Resize( need.Size() );
+		while( i < need.Size() )
+		{
+			asked[i] = need[i];
+			if( i + 1 < made.Size() )
+			{
+				asked[i] += made[i + 1] * rates[i + 1];
+			}
+			i += 1;
+		}
+		return asked;
+	}
+
+	public static function HasAny( amounts : array< Int32 > ) : Bool
+	{
+		var i : Int32;
+		i = 0;
+		while( i < amounts.Size() )
+		{
+			if( amounts[i] > 0 )
+			{
+				return true;
+			}
+			i += 1;
+		}
+		return false;
+	}
+
+	// The tiers that get a tile, in the order they stand on the screen: lowest first when rising, highest first otherwise.
+	public static function Shown( asked : array< Int32 >, rising : Bool ) : array< Int32 >
+	{
+		var tiers : array< Int32 >;
+		var tier : Int32;
+		var i : Int32;
+		i = 0;
+		while( i < asked.Size() )
+		{
+			tier = i;
+			if( !rising )
+			{
+				tier = asked.Size() - 1 - i;
+			}
+			if( asked[tier] > 0 )
+			{
+				tiers.PushBack( tier );
+			}
+			i += 1;
+		}
+		return tiers;
+	}
+
+	// The most crafts (up to limit) whose whole need can be covered. need is the cost of one craft.
+	public static function MaxBatch( have : array< Int32 >, need : array< Int32 >, rates : array< Int32 >, limit : Int32 ) : Int32
+	{
+		var scaled : array< Int32 >;
+		var made : array< Int32 >;
+		var low : Int32;
+		var high : Int32;
+		var middle : Int32;
+		var i : Int32;
+		low = 0;
+		high = Min( limit, CLTPlanner.Cap() );
+		scaled.Resize( need.Size() );
+		while( low < high )
+		{
+			middle = low + (high - low + 1) / 2;
+			i = 0;
+			while( i < need.Size() )
+			{
+				scaled[i] = CLTPlanner.Scale( need[i], middle );
+				i += 1;
+			}
+			made = CLTPlanner.Made( have, scaled, rates );
+			if( made.Size() > 0 )
+			{
+				low = middle;
+			}
+			else
+			{
+				high = middle - 1;
+			}
+		}
+		return low;
+	}
+}

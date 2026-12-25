@@ -1,0 +1,176 @@
+// The cost, in the game's own ingredient tiles. The game fills one tile for each of the recipe's ingredients and hides the
+// spare ones. When the plan makes components, the tiles are filled again: each reads "in stock / asked for", the lower tiers
+// it draws on take the spare tiles, "+5" is how many the plan makes, and an arrow points from a tier to the one made from it.
+
+// Weak, as the game's syntax asks of a widget in a field: the tile the mark is put in holds it.
+@addField( IngredientListItemLogicController )
+let m_cltGain : weak< inkText >;
+
+@addField( IngredientListItemLogicController )
+let m_cltArrow : weak< inkImage >;
+
+// The game hides a tile by hiding its root, and the marks with it; a tile it fills again must start without them.
+@wrapMethod( IngredientListItemLogicController )
+function SetupData( const data : ref< IngredientData >, tooltipsManager : weak< gameuiTooltipsManager >, itemAmount : Int32 )
+{
+	SetupData( data, tooltipsManager, itemAmount );
+	if( this.m_cltGain )
+	{
+		this.m_cltGain.SetVisible( false );
+	}
+	if( this.m_cltArrow )
+	{
+		this.m_cltArrow.SetVisible( false );
+	}
+}
+
+@addMethod( IngredientListItemLogicController )
+public function CLTCover()
+{
+	m_root.SetState( 'Default' );
+	m_data.hasEnoughQuantity = true;
+	inkTextRef.SetText( m_availability, "available" );
+}
+
+@addMethod( IngredientListItemLogicController )
+public function CLTShowGain( gain : Int32 )
+{
+	var mark : inkText;
+	if( !( m_cltGain ) )
+	{
+		mark = new inkText;
+		mark.SetName( 'craftLowerTiersGain' );
+		mark.SetFontFamily( "base\gameplay\gui\fonts\raj\raj.inkfontfamily" );
+		mark.SetFontStyle( 'Medium' );
+		mark.SetFontSize( 38 );	// the size of the tile's own count
+		mark.SetFitToContent( true );
+		mark.SetInteractive( false );
+		mark.SetAnchor( inkEAnchor.TopRight );
+		mark.SetAnchorPoint( Vector2( 1.0, 0.0 ) );
+		mark.SetTranslation( Vector2( -10.0, 2.0 ) );
+		mark.SetStyle( R"base/gameplay/gui/common/main_colors.inkstyle" );
+		mark.BindProperty( 'tintColor', 'MainColors.Green' );
+		mark.Reparent( GetRootCompoundWidget() );
+		m_cltGain = mark;
+	}
+	m_cltGain.SetText( "+" + IntToString( gain ) );
+	m_cltGain.SetVisible( true );
+}
+
+// The arrow the upgrade screen has between its two cards, half as large, in the middle of the gap to the next tier's tile.
+// The image points down: turned to the right in a row, and up in a column.
+@addMethod( IngredientListItemLogicController )
+public function CLTShowArrow( row : Bool, gap : Float )
+{
+	var mark : inkImage;
+	if( !( m_cltArrow ) )
+	{
+		mark = new inkImage;
+		mark.SetName( 'craftLowerTiersArrow' );
+		mark.SetAtlasResource( R"base/gameplay/gui/common/icons/atlas_common.inkatlas" );
+		mark.SetTexturePart( 'icon_compare_lower' );
+		mark.SetFitToContent( true );
+		mark.SetInteractive( false );
+		mark.SetAnchorPoint( Vector2( 0.5, 0.5 ) );
+		if( row )
+		{
+			mark.SetAnchor( inkEAnchor.CenterRight );
+			mark.SetTranslation( Vector2( gap / 2.0, 0.0 ) );
+			mark.SetRotation( -90.0 );
+		}
+		else
+		{
+			mark.SetAnchor( inkEAnchor.TopCenter );
+			mark.SetTranslation( Vector2( 0.0, -( gap ) / 2.0 ) );
+			mark.SetRotation( 180.0 );
+		}
+		mark.SetStyle( R"base/gameplay/gui/common/main_colors.inkstyle" );
+		mark.BindProperty( 'tintColor', 'MainColors.Green' );
+		mark.Reparent( GetRootCompoundWidget() );
+		m_cltArrow = mark;
+	}
+	m_cltArrow.SetVisible( true );
+}
+
+// row: the tiles stand side by side (CRAFTING), lowest tier first; otherwise in a column (UPGRADES), highest tier first.
+@addMethod( CraftingMainLogicController )
+protected function CLTShowPlan( const ingredients : ref< array< IngredientData > >, amount : Int32, row : Bool )
+{
+	var plan : CLTRecipe;
+	var tiles : array< CLTTile >;
+	var controller : weak< IngredientListItemLogicController >;
+	var gap : Float;
+	var i : Int32;
+	plan = CLTRecipe.Plan( m_craftingGameController.GetPlayer(), ingredients, amount );
+	tiles = plan.Tiles( row );
+	if( tiles.Size() > m_ingredientsControllerList.Size() )
+	{
+		// Not enough tiles for the whole plan: the recipe's own keep their places and only turn green.
+		for( i = 0; i < ingredients.Size(); i += 1 )
+		{
+			m_ingredientsControllerList[ i ].CLTCover();
+		}
+		tiles.Clear();
+	}
+	gap = CLTSpaceTiles( row, tiles.Size() > 0 );
+	for( i = 0; i < tiles.Size(); i += 1 )
+	{
+		controller = m_ingredientsControllerList[ i ];
+		controller.SetupData( tiles[ i ].data, m_tooltipsManager, 1 );
+		controller.CLTCover();
+		if( tiles[ i ].gain > 0 )
+		{
+			controller.CLTShowGain( tiles[ i ].gain );
+		}
+		if( tiles[ i ].feedsNext )
+		{
+			controller.CLTShowArrow( row, gap );
+		}
+	}
+}
+
+// Makes room for the arrows, or puts the game's own spacing back. Returns the gap between two tiles.
+@addMethod( CraftingMainLogicController )
+private function CLTSpaceTiles( row : Bool, arrows : Bool ) : Float
+{
+	var container : inkCompoundWidget;
+	var own : Float;
+	var gap : Float;
+	container = ( ( inkCompoundWidget )( inkWidgetRef.Get( m_ingredientsListContainer ) ) );
+	own = ( ( row ) ? ( 20.0 ) : ( 10.0 ) );	// the spacing in the game's layout
+	gap = own;
+	if( arrows )
+	{
+		gap = ( ( row ) ? ( 48.0 ) : ( 36.0 ) );
+	}
+	if( container )
+	{
+		if( row )
+		{
+			container.SetChildMargin( inkMargin( 0.0, 0.0, gap, 0.0 ) );
+			// The last tile has the margin too, which would push the row off the middle of the button.
+			container.SetTranslation( Vector2( ( gap - own ) / 2.0, 0.0 ) );
+		}
+		else
+		{
+			container.SetChildMargin( inkMargin( 0.0, gap, 0.0, 0.0 ) );
+			// The same for the first tile of the column, which stays where the game puts it.
+			container.SetTranslation( Vector2( 0.0, own - gap ) );
+		}
+	}
+	return gap;
+}
+
+@wrapMethod( CraftingLogicController )
+function SetupIngredients( const ingredient : ref< array< IngredientData > >, itemAmount : Int32 )
+{
+	SetupIngredients( ingredient, itemAmount );
+	this.CLTShowPlan( ingredient, itemAmount, true );
+}
+
+@wrapMethod( UpgradingScreenController )
+function SetupIngredients( const ingredient : ref< array< IngredientData > > )
+{
+	SetupIngredients( ingredient );
+	this.CLTShowPlan( ingredient, 1, false );
+}
