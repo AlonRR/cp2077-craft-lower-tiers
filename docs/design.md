@@ -123,4 +123,8 @@ files, no framework. The page text is `docs/modio-page.md`.
   the same calls for the tiles in the same run, and `CraftItem` converts with the same code. The reason itself is not known. The
   Nexus edition is not affected: its upgrade ended at the planned counts in the game (0.3.0, above).
 - **Fix:** `CLTPayUpgrade` converts at the screen's button, at the queued request and in `UpgradeItem`. Converting twice is the
-  same as once (tested). Not yet seen in the game.
+  same as once (tested). **It did not
+  work in the game** (c1863d0, 25 Dec 2026, port session): an upgrade at 72 of 75 tier 4 and 166 tier 3 ended at 0 and 166, where
+  0 and 151 were due; one paid with its own parts was right (90 to 50). So the cause above is not established. The counts fit
+  "never converted" and also "parts given, lower tier not removed". Branch `modio-diag` (867a78a, never to be merged) pays the
+  player a decimal digit per hook to tell which hooks run and where each stops.
