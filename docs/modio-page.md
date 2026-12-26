@@ -55,7 +55,7 @@ The mod's code and this text were drafted with the help of an LLM agent.
 
 - The cover image must not be AI-generated (mod.io rules for this game, as the port session reported them on 25 Dec 2026). A screenshot from the game will do.
 - It does what the Nexus edition does from 0.4.0 on: that one lost its rate setting (D16 (b), 26 Dec 2026). The page on mod.io
-  still says "where you can set your own rate"; change that when 0.4.0 is released. All 7 hooks are ported.
+  says so since 26 Dec 2026. All 7 hooks are ported.
 - Don't claim a platform was tested before it was. So far it has been played on PC only.
 - The refund line comes from reading the game's code; no refund has been seen in a test yet.
 - The upload zip must have `info.json` at its top level, not inside a folder named after the mod. With the extra folder mod.io
