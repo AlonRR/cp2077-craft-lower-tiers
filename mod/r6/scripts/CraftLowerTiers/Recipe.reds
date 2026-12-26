@@ -82,7 +82,6 @@ public class CLTRecipe {
   // Families the recipe does not use are dropped: the game asks about every recipe in the list, so each lookup counts.
   private func ReadStockAndRates() -> Void {
     let used: array<ref<CLTFamily>>;
-    let fixed: Int32 = CLTSettings.FixedRate(this.m_owner.GetGame());
     let i: Int32;
     for family in this.m_families {
       if CLTPlanner.HasAny(family.need) {
@@ -92,7 +91,7 @@ public class CLTRecipe {
         while i < ArraySize(family.ids) {
           family.have[i] = this.Stock(family.ids[i]);
           if i > 0 {
-            family.rates[i] = fixed > 0 ? fixed : this.GameRate(family.ids[i], family.ids[i - 1]);
+            family.rates[i] = this.GameRate(family.ids[i], family.ids[i - 1]);
           }
           i += 1;
         }

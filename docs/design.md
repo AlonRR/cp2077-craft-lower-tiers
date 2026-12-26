@@ -8,7 +8,6 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 | `Recipe.reds` | One recipe against the inventory: reads the stock, asks the planner, swaps the components. |
 | `Crafting.reds` | `HasIngredients`, `GetMaxCraftingAmount`, `CraftItem`, `UpgradeItem`. |
 | `Rows.reds` | The ingredient rows: `SetupData` and both panels' `SetupIngredients`. |
-| `Settings.reds` | An optional rate of the player's own, 1 to 50; 0, the default, means the game's rate. Mod Settings is optional. |
 
 ## Decisions
 
@@ -18,6 +17,10 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   components, 3 of 3 for quickhack components. The mod asks `GetItemCraftingCost` for it, step by step, so a perk's discount
   and other mods' changes count. No recipe, or one that asks for something else: that tier is not made. The 10 used until
   0.2.1 was Auto Component Upgrade's number, wrongly called the game's in its own comment.
+- **No rate setting (0.4.0; the user, D16 (b), 26 Dec 2026).** Until 0.3.0 an "Own rate" could override the game's. It priced
+  only the parts the mod makes, so the same component had two prices: 3 when made for a craft, still 5 when crafted by hand.
+  The game charges a craft by the same `GetItemCraftingCost` the mod asks, so a mod that changes a recipe there or in the
+  data should reach this one too. Read from the code, not yet tested with such a mod.
 - **Tier 3 upgrade components stay the lowest of their family**, though the game can craft them from Tier 2 item components:
   kinds are never mixed (the brief).
 - **Planned over the whole recipe, from the top tier down.** What a tier is missing is added, times the rate, to what the
@@ -36,7 +39,7 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 - `uv run pytest`: `tests/reds_subset.py` turns `Planner.reds` itself into Python and runs it, with Int32 overflow raising. It
   refuses any line outside a small subset. The planner is compared with an exhaustive search over single conversions.
 - `scripts/sandbox_compile.ps1`: compiles in a sandbox VM with redscript 0.5.32, the version in use, against the game's
-  unmodded script bundle, with and without Mod Settings.
+  unmodded script bundle.
 - 22 Dec 2026: the crafting scripts of game 2.51 were decompiled and compared with 2.5's. No line differs in
   `craftingSystem.script`, `rpgManager.script` or the crafting screen's files.
 - 24 Dec 2026, asked for by a player: 0.3.0 also compiles against the unmodded script bundle of game 2.5, with 0 errors and 0
@@ -115,7 +118,7 @@ last recipe's data, which no other crafting script reads.
 `modio/CraftLowerTiers/` is the same mod in the game's own `.script` syntax, for mod.io's cross-platform mods: only `.script`
 files, no framework. The page text is `docs/modio-page.md`.
 
-- **Dropped:** the setting for your own rate, as Mod Settings is a framework. The rate is always the game's own.
+- **No setting:** the rate is always the game's own, as in the Nexus edition from 0.4.0.
 - **Ported:** all 7 hooks, the planner, the tiles, "+number" and arrows. `RowNote` stays behind: no script calls it since 0.2.1.
 - **Different on purpose:** the two added widgets are weak fields (the syntax refuses a strong one), so each gets its parent
   where it is made. In a wrapper the game's code is called by the method's own name, as there is no `wrappedMethod`.

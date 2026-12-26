@@ -15,12 +15,11 @@ components can make up the difference, the craft goes ahead and uses them.
 
 It covers crafting and gear upgrades at the crafting screen, not cyberware upgrades at a ripperdoc.
 
-**Status:** 0.3.0, tested on game version 2.51. Download: [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42002).
+**Status:** 0.4.0, not released yet; 0.3.0 is the released version, tested on game version 2.51. Download: [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42002).
 
 ## Requirements
 
 - [redscript](https://github.com/jac3km4/redscript) (built and tested with 0.5.32)
-- Optional: [Mod Settings](https://github.com/jackhumbert/mod_settings), to choose your own rate in the game's menu
 
 ## Install
 
@@ -29,22 +28,17 @@ Install the zip with a mod manager, or extract it into the game folder (the one 
 
 **Uninstall:** remove it with the mod manager, or delete that folder. The mod adds no items and stores no data of its own.
 
-## Setting
-
-| Setting (with Mod Settings) | Default | Range |
-|---|---|---|
-| Own rate (0 = the game's rate) | 0 | 0 to 50 |
+## The rate
 
 **The rate is the game's own:** a missing component costs what it costs to craft in the game, 5 of the tier below in the
-unmodded game. It is read from the game each time, so perks and mods that change that recipe count too. The setting is only
-for choosing a different number; without Mod Settings the game's rate always applies.
+unmodded game. It is read from the game each time, so perks and mods that change that recipe count too.
+There is nothing to set.
 
 ## Good to know
 
 - **Perks that refund a craft:** the lower-tier components are still spent, and you keep the higher-tier ones made from them.
 - **Auto Component Upgrade** can be used alongside: tested together, it changed nothing while the crafting screen was open.
 - **Other crafting mods:** every hook calls the game's own code, so mods that change recipe costs should keep working.
-- **Language:** the setting's text is in English only.
 
 ## Development
 

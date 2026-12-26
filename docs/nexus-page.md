@@ -5,10 +5,10 @@ The text for the mod's Nexus Mods page. Publishing was approved on 23 Dec 2026 (
 ## Fields
 
 - **Name:** Craft from Lower Tiers
-- **Version:** 0.3.0
+- **Version:** 0.4.0
 - **Category:** Gameplay
 - **Game version:** 2.50 and 2.51
-- **Requirements:** redscript. Optional: Mod Settings, for choosing your own rate.
+- **Requirements:** redscript.
 - **Permissions:** MIT (D1 (a), 23 Dec 2026): changes, reuse, modpacks and collections allowed, with the notice kept.
 - **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers`, public (A8, 23 Dec 2026).
 - **AI disclosure (Nexus asks for it):** "The code and this page's text were drafted with an LLM agent. The mod contains no
@@ -34,19 +34,17 @@ Short of a component tier? Craft and upgrade anyway: lower-tier components cover
 [/list]
 
 [size=4][b]The rate[/b][/size]
-A missing component costs what it costs to craft in the game: five of the tier below in the unmodded game. The mod reads this from the game, so perks and mods that change that recipe count too. With Mod Settings installed you can choose your own rate instead, from 1 to 50.
+A missing component costs what it costs to craft in the game: five of the tier below in the unmodded game. The mod reads this from the game, so perks and mods that change that recipe count too.
 
 [size=4][b]What it doesn't do[/b][/size]
 [list]
 [*]Cyberware upgrades at a ripperdoc are not covered.
 [*]It never breaks higher tiers down into lower ones.
-[*]The setting's text is in English only.
 [/list]
 
 [size=4][b]Requirements[/b][/size]
 [list]
 [*]redscript
-[*]Optional: Mod Settings, to choose your own rate
 [/list]
 
 [size=4][b]Install and uninstall[/b][/size]
@@ -67,12 +65,19 @@ Post the item you were crafting, your component counts before and after, your ga
 MIT licence. The code is on GitHub: [url=https://github.com/AlonRR/cp2077-craft-lower-tiers]AlonRR/cp2077-craft-lower-tiers[/url]
 ```
 
+## Changelog (0.4.0, ready to paste)
+
+- Removed the "Own rate" setting. A missing component always costs what the game's own recipe costs.
+- Mod Settings is no longer used.
+- Updating by hand? Delete the old r6/scripts/CraftLowerTiers folder first.
+
 ## Images wanted
 
 From 0.3.0 in the game, cropped to the crafting screen: the tiles up close (the main image); a covered craft; a covered upgrade.
-The setting has no picture yet.
 
 ## Published
+
+- **At the 0.4.0 release:** paste the text above, and take Mod Settings off the mod's requirements.
 
 - **25 Dec 2026 (A13):** the compatibility line now says 2.50 and 2.51.
 - **0.3.0 has been live since 23 Dec 2026, 21:30** (A9), after a clean virus scan and with the GitHub repository public (A8).

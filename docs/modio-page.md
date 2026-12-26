@@ -23,7 +23,7 @@ Craft or upgrade when you are short of one component tier but have plenty of the
 - **Several tiers deep.** If Tier 4 is short too, Tier 3 can make the Tier 4 that makes the Tier 5.
 - **No surprises.** Components the recipe needs itself are never used up to make another tier. If the gap can't be covered, nothing is converted and the button stays blocked.
 
-This is the cross-platform edition. On PC there is also an edition on Nexus Mods, where you can set your own rate. PC players should use only one of the two, never both.
+This is the cross-platform edition. On PC there is also an edition on Nexus Mods. PC players should use only one of the two, never both.
 
 Tested on PC only so far, not on consoles.
 
@@ -54,7 +54,8 @@ The mod's code and this text were drafted with the help of an LLM agent.
 ## Notes
 
 - The cover image must not be AI-generated (mod.io rules for this game, as the port session reported them on 25 Dec 2026). A screenshot from the game will do.
-- Against the Nexus edition (0.3.0) only the setting for your own rate is missing: it needs Mod Settings, which mod.io's edition can't use. The rate is always the game's own. All 7 hooks are ported.
+- It does what the Nexus edition does from 0.4.0 on: that one lost its rate setting (D16 (b), 26 Dec 2026). The page on mod.io
+  still says "where you can set your own rate"; change that when 0.4.0 is released. All 7 hooks are ported.
 - Don't claim a platform was tested before it was. So far it has been played on PC only.
 - The refund line comes from reading the game's code; no refund has been seen in a test yet.
 - The upload zip must have `info.json` at its top level, not inside a folder named after the mod. With the extra folder mod.io
