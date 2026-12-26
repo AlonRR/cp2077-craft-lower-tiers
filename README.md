@@ -38,7 +38,8 @@ There is nothing to set.
 
 - **Perks that refund a craft:** the lower-tier components are still spent, and you keep the higher-tier ones made from them.
 - **Auto Component Upgrade** can be used alongside: tested together, it changed nothing while the crafting screen was open.
-- **Other crafting mods:** every hook calls the game's own code, so mods that change recipe costs should keep working.
+- **Mods that change what components cost to craft** work alongside: this mod follows their costs. Tested with Crafting
+  Components Upgrade Controller.
 
 ## Development
 

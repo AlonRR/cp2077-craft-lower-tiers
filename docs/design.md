@@ -19,8 +19,8 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   0.2.1 was Auto Component Upgrade's number, wrongly called the game's in its own comment.
 - **No rate setting (0.4.0; the user, D16 (b), 26 Dec 2026).** Until 0.3.0 an "Own rate" could override the game's. It priced
   only the parts the mod makes, so the same component had two prices: 3 when made for a craft, still 5 when crafted by hand.
-  The game charges a craft by the same `GetItemCraftingCost` the mod asks, so a mod that changes a recipe there or in the
-  data should reach this one too. Read from the code, not yet tested with such a mod.
+  The game charges a craft by the same `GetItemCraftingCost` the mod asks, so a mod that changes a recipe there
+  reaches this one too (tested, below); one that edits the recipe data should as well (read from the code).
 - **Tier 3 upgrade components stay the lowest of their family**, though the game can craft them from Tier 2 item components:
   kinds are never mixed (the brief).
 - **Planned over the whole recipe, from the top tier down.** What a tier is missing is added, times the rate, to what the
@@ -69,6 +69,11 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
   Crafting a tier 3 component itself still showed and took 5 of tier 2: the setting only prices missing parts, never a
   recipe's own cost. The rate set through Mod Settings' API reached the mod. Not seen: that value loading at the next start,
   and an upgrade with enough parts at this rate.
+- 26 Dec 2026, 0.4.0, same source (its craft-040-a and craft-040-b): alone, the rate is 5 for 9 of 9 steps, and the craft and
+  the upgrade of craft-030 ended at the same counts. Beside Crafting Components Upgrade Controller 1.1 (Nexus 27484), set to
+  3 for tier 4 and 10 for tier 5 quickhack components, the rates read 5,3,10; a craft costing 12 of tier 5 with tiers 2 to 5
+  at 0,30,2,11 showed 24, 10 and 12 and ended at 0,6,0,0 (0,15,0,0 at the game's 5). 0 compile errors, no warning in this
+  mod. Not seen: an upgrade beside that mod.
 - Not tested in the game: refunds, holding the real button, a recipe with several component tiles (none known).
 
 ## Traps

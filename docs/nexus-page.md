@@ -54,7 +54,7 @@ Use a mod manager, or extract the zip into the game folder. To uninstall, remove
 [list]
 [*]Compatible with game versions 2.50 and 2.51.
 [*][b]Auto Component Upgrade[/b] can be used alongside. In testing it changed nothing while the crafting screen was open.
-[*]Every hook calls the game's own code, so mods that change recipe costs should keep working.
+[*]Mods that change what components cost to craft work alongside: this mod follows their costs. Tested with [b]Crafting Components Upgrade Controller[/b].
 [*]If a perk refunds a craft, the lower-tier components are still spent, and you keep the higher-tier ones made from them.
 [/list]
 
