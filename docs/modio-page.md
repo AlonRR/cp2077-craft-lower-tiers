@@ -6,7 +6,7 @@ The text for the cross-platform edition's page on mod.io. Uploading and publishi
 
 ### Title
 
-Craft from Lower Tiers (Unofficial)
+Craft from Lower Tiers
 
 ### Summary
 
@@ -24,6 +24,8 @@ Craft or upgrade when you are short of one component tier but have plenty of the
 - **No surprises.** Components the recipe needs itself are never used up to make another tier. If the gap can't be covered, nothing is converted and the button stays blocked.
 
 This is the cross-platform edition. On PC there is also an edition on Nexus Mods, where you can set your own rate. PC players should use only one of the two, never both.
+
+Tested on PC only so far, not on consoles.
 
 This is an unofficial fan-made mod. It is not made, approved or supported by CD PROJEKT RED.
 
@@ -55,3 +57,7 @@ The mod's code and this text were drafted with the help of an LLM agent.
 - Against the Nexus edition (0.3.0) only the setting for your own rate is missing: it needs Mod Settings, which mod.io's edition can't use. The rate is always the game's own. All 7 hooks are ported.
 - Don't claim a platform was tested before it was. So far it has been played on PC only.
 - The refund line comes from reading the game's code; no refund has been seen in a test yet.
+- The upload zip must have `info.json` at its top level, not inside a folder named after the mod. With the extra folder mod.io
+  refused the first 1.0.0 upload (25 Dec 2026): REDmod compiled nothing and gave no error. `validate-mod-scripts` doesn't
+  catch it; REDmod's cloud validation does.
+- The title has no "(Unofficial)" (the user, 25 Dec 2026). The notice in the description stays.
