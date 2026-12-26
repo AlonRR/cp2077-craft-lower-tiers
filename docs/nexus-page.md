@@ -65,7 +65,7 @@ Post the item you were crafting, your component counts before and after, your ga
 MIT licence. The code is on GitHub: [url=https://github.com/AlonRR/cp2077-craft-lower-tiers]AlonRR/cp2077-craft-lower-tiers[/url]
 ```
 
-## Changelog (0.4.0, ready to paste)
+## Changelog (0.4.0)
 
 - Removed the "Own rate" setting. A missing component always costs what the game's own recipe costs.
 - Mod Settings is no longer used.
@@ -77,7 +77,9 @@ From 0.3.0 in the game, cropped to the crafting screen: the tiles up close (the 
 
 ## Published
 
-- **At the 0.4.0 release:** paste the text above, and take Mod Settings off the mod's requirements.
+- **0.4.0 has been live since 26 Dec 2026, 15:39** (A17): the text above, its changelog, and redscript as the only
+  requirement. The zip (SHA-256 `c86112ee...`, built from tag `v0.4.0`) is the main file; 0.3.0 stays under old files.
+  Nexus guessed version 0.3.1 for the file, and its editor ends each list line with `[/*]`.
 
 - **25 Dec 2026 (A13):** the compatibility line now says 2.50 and 2.51.
 - **0.3.0 has been live since 23 Dec 2026, 21:30** (A9), after a clean virus scan and with the GitHub repository public (A8).
