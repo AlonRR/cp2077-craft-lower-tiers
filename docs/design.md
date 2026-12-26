@@ -60,6 +60,12 @@ Redscript only. Four hooks on `CraftingSystem` and three on the crafting screen;
 - 23 Dec 2026, 0.3.0, same source (its craft-030, setting at 0): `GetItemCraftingCost` gives 5 for 9 of 9 steps in the running
   game. A quickhack chain (tiers 2 to 5: 0,25,2,11, cost 12 of tier 5) ended at 0,10,0,0 and an upgrade (tiers 1 to 5:
   25,2,74,0,0, cost 75 of tier 3) at 10,0,0,0,0, both as planned. A recipe that cannot be covered stays blocked. No crash.
+- 26 Dec 2026, 0.3.0 with the own rate at 3, same source (its craft-rate3), asked for by the user: is the cost shown the cost
+  taken? Yes. A quickhack chain (tiers 2 to 5: 0,25,2,11, cost 12 of tier 5) ended at 0,22,0,0 and an upgrade (tiers 1 to 5:
+  25,2,74,0,0, cost 75 of tier 3) at 22,0,0,0,0, as the tiles said; the game's 5 would leave 0,10,0,0 and 10,0,0,0,0.
+  Crafting a tier 3 component itself still showed and took 5 of tier 2: the setting only prices missing parts, never a
+  recipe's own cost. The rate set through Mod Settings' API reached the mod. Not seen: that value loading at the next start,
+  and an upgrade with enough parts at this rate.
 - Not tested in the game: refunds, holding the real button, a recipe with several component tiles (none known).
 
 ## Traps
