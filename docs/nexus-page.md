@@ -8,7 +8,9 @@ The text for the mod's Nexus Mods page. Publishing was approved on 23 Dec 2026 (
 - **Version:** 0.4.0
 - **Category:** Gameplay
 - **Game version:** 2.50 and 2.51
-- **Requirements:** redscript.
+- **Requirements:** redscript, set file to file since 27 Dec 2026. The list belongs to one file version, so every new upload starts
+  with an empty list: set it again after each upload. File requirements have no "optional" mark; an optional mod goes in the
+  description.
 - **Permissions:** MIT (D1 (a), 23 Dec 2026): changes, reuse, modpacks and collections allowed, with the notice kept.
 - **Source:** the GitHub repository `AlonRR/cp2077-craft-lower-tiers`, public (A8, 23 Dec 2026).
 - **AI disclosure (Nexus asks for it):** "The code and this page's text were drafted with an LLM agent. The mod contains no
